@@ -6,6 +6,8 @@ A collection of advanced AI testing prompts for quality assurance, edge cases, a
 
 The following 15 development repositories are the project scope for this testing prompt collection. They include applications, automation workflows, website portfolios, and practical hardware engineering projects at different stages of development.
 
+[AI test types checklist](docs/ai-test-types.md) covers the test types to consider during development. Project inventory links identify checks already implemented in that project.
+
 1. finagent-enterprise
 2. nawa-document-intelligence · [Testing inventory](projects/nawa-document-intelligence/README.md)
 3. nexus-ai-control
