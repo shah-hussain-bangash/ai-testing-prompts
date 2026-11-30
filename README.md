@@ -9,7 +9,7 @@ The following 15 development repositories are the project scope for this testing
 [AI test types checklist](docs/ai-test-types.md) covers the test types to consider during development. Project inventory links identify checks already implemented in that project.
 
 1. finagent-enterprise
-2. nawa-document-intelligence · [Testing inventory](projects/nawa-document-intelligence/README.md)
+2. nawa-document-intelligence · [Testing inventory](projects/nawa-document-intelligence/README.md) · [AI test types checklist](docs/ai-test-types.md)
 3. nexus-ai-control
 4. aviation-intelligence-nexus
 5. DataNexus-AI-Enterprise
