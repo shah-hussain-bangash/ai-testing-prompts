@@ -1,6 +1,18 @@
 # AI Testing Prompts
 
-A collection of advanced AI testing prompts for quality assurance, edge cases, and evaluation.
+A portfolio of AI testing prompts, evaluation plans, and recorded test evidence across development projects.
+
+## Verified test evidence
+
+| Project | What the evidence covers | Result and source |
+| --- | --- | --- |
+| NAWA Document Intelligence | Public Python demo tests and a separate record of local bilingual portal checks | Both hosted demo jobs succeeded. The local portal record reports 330 integration tests passed in its November 30 run. [Demo CI](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/43840038065) · [Portal evidence](projects/nawa-document-intelligence/verified-tests.md) |
+| FinAgent Enterprise | Synthetic AML workspace checks across the web, security, quality, integration, and image jobs | All five jobs succeeded on the tested revision. [Hosted CI](https://github.com/shah-hussain-bangash/finagent-enterprise/actions/runs/44917079385) |
+| NEXUS AI Control | Agent governance checks across the backend, PostgreSQL, frontend, and OPA policy jobs | All four jobs succeeded on the tested revision. [Hosted CI](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/44884584540) |
+
+For each project, record the test objective, environment, source revision, expected and observed outcomes, date, and evidence link. Mark prompts as proposed until a run is recorded. Use synthetic examples and publish only evidence cleared for public sharing. Report each result at the scope of its run.
+
+The development list below tracks the full scope. A project can be in scope while its test evidence is still being collected.
 
 ## Development projects
 
