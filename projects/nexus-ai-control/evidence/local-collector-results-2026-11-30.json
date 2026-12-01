@@ -1,0 +1,43 @@
+{
+  "kind": "sanitized-historical-test-result-extract",
+  "review_date": "2026-12-01",
+  "execution_date": "2026-11-30",
+  "source_revision": "cc250381e68eca4c904bdd2c1e328cdb0d389644",
+  "source_branch": "codex/scoped-metrics-collector",
+  "published_default_branch_result": false,
+  "new_execution_for_this_inventory": false,
+  "backend": {
+    "tests": 81,
+    "passed": 80,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "duration_seconds": 20.35,
+    "original_artifact_basename": "scoped-collector-test-20261130b.xml",
+    "original_artifact_sha256": "8d3bf06c8c3c676e07f2b9bfd24f129afb2611525d9e2f01af6b9dccc6acf580",
+    "sanitized_artifact": "local-collector-junit-2026-11-30.xml",
+    "suite_selection": [
+      "tests/test_collector_metrics.py",
+      "tests/test_operational_metrics.py",
+      "tests/test_secret_inputs.py",
+      "tests/test_session_context.py",
+      "tests/test_runtime_operations.py",
+      "tests/test_local_switching.py"
+    ],
+    "skip_reason": "Existing secret-input symlink test: this Windows identity cannot create symlinks"
+  },
+  "frontend": {
+    "tests": 197,
+    "passed": 197,
+    "failed": 0,
+    "skipped": 0,
+    "original_artifact_basename": "scoped-collector-frontend-20261130.log",
+    "production_build": "passed per existing development receipt"
+  },
+  "limits": [
+    "Historical local review checkout, not published GitHub main or a fresh rerun.",
+    "Backend result covers only the six selected modules, not the complete backend suite.",
+    "Hostnames, absolute paths, captured output and non-testing receipt fields removed.",
+    "Source hashes identify files; they do not authenticate the report or grant production acceptance."
+  ]
+}
