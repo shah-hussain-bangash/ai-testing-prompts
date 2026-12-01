@@ -105,6 +105,18 @@ Two additional scoped workflows exist. This inventory has no recorded outcome fo
 | [Portal Contract Tests](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/blob/e0c51d2848c5b15f78ef0e312b1e18a0025f6dde/.github/workflows/portal-contract.yml) | Install the portal test dependencies with `python -m pip install -r apps/api/requirements.txt "httpx>=0.27,<1"`, then run `python -m unittest discover -s tests -v`. |
 | [Production Release Gate](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/blob/e0c51d2848c5b15f78ef0e312b1e18a0025f6dde/.github/workflows/production-readiness.yml) | `python -m unittest discover -s tests -p "test_production_release_gate.py" -v` checks fail-closed behavior. `python scripts/release_gate.py --json` generates the separate readiness audit. |
 
+### Hosted visitor smoke test · 1 December 2026
+
+A one-off PowerShell HTTP check passed against the [Render demo](https://datanexus-demo.onrender.com/sign-in) at [deployment commit `abaefba`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/abaefba1ed27df564646616e7764ed0a22d00fee). The check used a separate visitor session and was run outside GitHub Actions.
+
+| Check | Observed result |
+| --- | --- |
+| Sign-in page and visitor login | `GET /sign-in` and `POST /api/auth/login` returned HTTP 200. `GET /api/auth/me` reported the `demo_viewer` role. |
+| Workspace overview | `GET /workspaces` returned HTTP 200 and contained eight domain cards and the capability catalog shortcut. |
+| Visitor read access | The overview and catalog endpoints returned HTTP 200. |
+| Public audit route | `GET /api/portal/audit` returned HTTP 404. |
+| Sign-out | `POST /api/auth/logout` returned HTTP 200. A subsequent `GET /api/auth/me` with the same cookie jar returned HTTP 401. |
+
 ## Manual checks and local rehearsals
 
 These are historical observations. Local filenames identify the source records. The screenshots below are existing published evidence.
@@ -123,6 +135,12 @@ These are historical observations. Local filenames identify the source records. 
 | Portal read and rollback · synthetic local rehearsals | The in-process baseline recorded **540 requests and zero failures**. Separate Docker records marked the API image, configuration, web entry point and review-ledger rollbacks as verified. Evidence `outputs/G4_Portal_Read_Baseline.json` and `outputs/G5_Portal_*Rollback.json`. |
 
 | MTA broker restart · synthetic local integration | On 1 December 2026, the dedicated single-node Redpanda container restarted. The stored record at offset 0 and the consumer group's committed next offset 1 survived. A new record was published and read at offset 1. The lab used `scripts/mta_restart_lab.py --phase prepare` and `--phase verify` around an explicit container restart. Evidence `work/datanexus-mta-restart-lab-d6ebc2e9/verification.json` in the local testing workspace. |
+
+### Hosted sign-in and portal browser check · 1 December 2026
+
+After Render woke from idle, the updated sign-in page loaded. The workspace overview displayed eight domain cards and four shortcuts. The hosted check covered the synthetic demo and is separate from the historical local browser suite above.
+
+To repeat the browser check, open the [hosted sign-in page](https://datanexus-demo.onrender.com/sign-in), select **Launch live demo**, check the eight domain cards, and select **Sign out**. Reopen the workspace URL to check that it redirects to sign-in.
 
 ### Historical testing screenshots · 27 November 2026
 
