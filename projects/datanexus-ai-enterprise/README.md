@@ -242,6 +242,10 @@ At 390 × 844, the prior deployment allowed focus to leave the open drawer at bo
 
 **Passed** on [deployment commit `bd3eaa0`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/bd3eaa095e35aa8ea80723e7b37bba876a5b104e). Starting from Overview, the test opened Urban Mobility Historical Analytics, selected **US** in the Region filter, and opened **All Capabilities**. Back returned to Historical Analytics with **US** still selected, then to Overview. Forward restored Historical Analytics with **US**, then the capability catalog. Reloading the catalog URL also restored the catalog. Before the fix, Back left the portal after the same view transitions.
 
+### Signed-out shared workspace links · 1 December 2026
+
+**Passed** on [revision `9e6c466`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/9e6c466bf44c7f06964a788c0ce849d5804ca702). A fresh hosted HTTP request to Weather & Climate Historical Analytics with Region set to **US** redirected to sign-in and preserved the full workspace URL. In an isolated local browser running the same build, **Launch live demo** returned to that view and restored **US**. A separate local browser check confirmed that an external return value opened the workspace overview instead.
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
