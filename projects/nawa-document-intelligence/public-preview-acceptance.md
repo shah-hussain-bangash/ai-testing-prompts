@@ -55,6 +55,26 @@ Page search now indexes the English and Arabic navigation labels in both interfa
 
 The search check covers page labels, case references, and document titles. Full-text retrieval and the full quotation review workflow were outside this run.
 
+## Public scanned quotation review
+
+**Run date** 1 December 2026, Asia/Dubai. The public Render preview ran revision `c69aaf9e540b056103e98c9977b15ead95f7a7f8`. Playwright drove Chrome 158 on Windows with separate fresh browser contexts for the seeded analyst and reviewer. The session responses identified two distinct demo actors within the same tenant. The files matched the two PDFs served by the preview.
+
+| Fixture | OCR ready | Exact draft fields | Abstentions | Page evidence |
+| --- | ---: | ---: | --- | --- |
+| [English scanned quotation](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf) | 11.50 s | 6 of 6 | None | All six fields had page 1 excerpts. |
+| [Arabic scanned quotation](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf) | 11.73 s | 4 of 6 | Tax percentage and validity date | All four populated fields had page 1 excerpts. Tax also had an excerpt, with the field value left blank. |
+
+The two timings are single observations from opening Documents through polling for OCR readiness. Both downloaded originals matched the uploaded SHA-256 hashes. Neither fixture had an incorrect populated value in the six checked fields.
+
+### Reproduce the workflow
+
+1. Open the public preview as **Analyst**. In **Documents**, upload each bundled PDF as a synthetic **Quotation**. Wait for both to finish OCR.
+2. In **Procurement**, create a synthetic case with a budget of AED 30,000 and add two quotations. For each quotation, choose its source and select **Extract from source**. Check page 1 and the source hash. For the Arabic draft, enter tax **5%** and validity date **2027-12-31** after checking the original. Record a review reason and apply each draft.
+3. Create the case and run the comparison. In the tested run, the analyst could not see the approval action. Open an independent browser session as **Reviewer**, find the synthetic case, enter a decision reason, and approve the simulation.
+4. As the analyst, upload the bundled Arabic PDF as version 2 of the first source. In the reviewer session, open **Print / Save PDF**. The report opened with the approved simulation and still showed the two version 1 SHA-256 values.
+
+The rehearsal verified the printable report in the browser. It did not check a saved PDF, organization-managed identities, restart durability, or broader OCR accuracy. The preview uses shared synthetic identities and temporary data.
+
 ## Scope
 
 The initial run checked public sign-in, session behavior, two labels, and delivery of the two bundled synthetic files. The sample check verified the response and PDF signature. Extraction accuracy, Arabic search, the review workflow, load, and recovery were outside this run. The [testing inventory](README.md) describes those areas and distinguishes them from this public check.
