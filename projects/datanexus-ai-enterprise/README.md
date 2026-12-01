@@ -230,6 +230,10 @@ Browser keyboard check on the [hosted demo](https://datanexus-demo.onrender.com/
 
 To reproduce the drawer checks, open a fresh portal page in a mobile viewport and press Tab once. Then activate **Open menu** and press Escape. The expected behavior is for Tab to skip hidden drawer controls and for Escape to close the drawer.
 
+### Hosted mobile keyboard retest · 1 December 2026
+
+**Passed** on [deployment commit `5cccb88`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/5cccb8883b5be71dabb43036db52670fb66941de). At 390 × 844, the first Tab focused **Open menu** while the drawer was hidden. Enter opened it and focused **Close navigation menu**. Escape closed it and returned focus to **Open menu**, whose expanded state returned to false. Selecting **Energy Grid** also closed the drawer and opened Historical Analytics. At 1280px wide, the desktop sidebar remained visible.
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
