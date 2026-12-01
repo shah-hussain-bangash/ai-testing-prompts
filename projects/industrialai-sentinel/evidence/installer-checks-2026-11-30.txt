@@ -1,0 +1,4 @@
+REHEARSAL_REPORTS_INSTALLER=PASS; schema 0022 unchanged; original tables unchanged; matches and paused state preserved; drafts/revisions and all existing tables and private key preserved; repeated install passed
+LINK_PRESERVATION=PASS; repeat install retains existing investigation links and captured payloads
+LOCAL_EDIT_PROTECTION=PASS
+DATABASE_PRESERVATION=PASS; schema 0022; existing tables and private key preserved; new local rehearsal/history tables empty

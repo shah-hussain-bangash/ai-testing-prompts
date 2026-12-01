@@ -1,0 +1,71 @@
+{
+  "run_id": 46366743727,
+  "job_id": 141674106844,
+  "source_revision": "a15ec8def646fd184b75aa414548fe1c2c148e46",
+  "recorded_at_utc": "2026-11-30T06:29:58Z",
+  "url": "https://github.com/shah-hussain-bangash/IndustrialAI-Sentinel/actions/runs/46366743727",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm install -g pnpm@11.25.0",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run pnpm install --frozen-lockfile",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run pnpm build",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run pnpm test:ui",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-python@v5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python -m pip install -r requirements.lock.txt",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python -m pytest -q",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Post Run actions/setup-python@v5",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "backend_error": "ModuleNotFoundError: No module named 'qrcode'",
+  "backend_exit_code": 4,
+  "frontend_tests_passed": 20,
+  "backend_tests_completed": false,
+  "review_reran_workflow": false
+}

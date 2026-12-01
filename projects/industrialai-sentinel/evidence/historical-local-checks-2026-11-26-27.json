@@ -1,0 +1,138 @@
+{
+  "review_date": "2026-12-01",
+  "evidence_type": "Selected historical testing fields; no application tests rerun",
+  "redactions": "Private local paths, account address and unnecessary internal record identifiers omitted.",
+  "checks": {
+    "condition_evidence_2026_11_26": {
+      "original_local_artifact": "outputs/Sentinel_Condition_Match_Evidence/verification.json",
+      "record": {
+        "date": "2026-11-26",
+        "backend_tests_passed": 238,
+        "frontend_tests_passed": 8,
+        "production_build": "passed",
+        "schema": "0014 unchanged",
+        "github_commit": "b127b7e",
+        "browser_acceptance": {
+          "equipment": "P-101",
+          "matched_revision": 2,
+          "threshold_mm_s": 4.5,
+          "clear_at_or_below_mm_s": 4.3,
+          "persistence_seconds": 60,
+          "maximum_gap_seconds": 300,
+          "trigger_vibration_mm_s": 7.17,
+          "trigger_time_GST": "2026-11-26 13:06:53",
+          "quality": "good",
+          "signal_state": "paused",
+          "review_state": "resolved",
+          "review_history": "Both existing records visibly preserved",
+          "mutations": "None; historical evidence inspected only"
+        },
+        "limitations": "Trigger snapshot alone does not prove the full persistence sequence, current equipment condition or ingestion source. No physical maintenance or external notification. Off-device backup remains pending."
+      }
+    },
+    "attention_2026_11_26": {
+      "original_local_artifact": "outputs/Sentinel_Condition_Attention/verification.json",
+      "record": {
+        "reviewed_on": "2026-11-26",
+        "frontend_tests": "12 passed",
+        "condition_inbox_api_tests": "7 passed",
+        "production_build": "passed",
+        "isolated_browser_checks": [
+          "six matches counted; four newest shown",
+          "empty response distinguished from errors",
+          "failed refresh clears old results",
+          "pending request loading state",
+          "late Site A response ignored after Site B switch",
+          "restricted role makes no request",
+          "condition inbox action works"
+        ],
+        "actual_portal": "Engineer: zero unreviewed matches; three separate demonstration episodes; Condition inbox link verified",
+        "external_messages_sent": 0,
+        "record_mutations": 0,
+        "github_commit": "1f0052f"
+      }
+    },
+    "tool_loading_2026_11_26": {
+      "original_local_artifact": "outputs/Sentinel_Startup_Loading/verification.json",
+      "record": {
+        "date": "2026-11-26",
+        "frontend_tests_passed": 12,
+        "typescript_and_production_build": "passed; previous 500 kB entry-bundle warning removed",
+        "dynamic_page_manifest": "13 route entries verified as dynamic and excluded from the initial static graph; all manifest files exist",
+        "isolated_loading_harness": {
+          "pending_import": "Opening workspace tool message displayed",
+          "missing_import": "Failure message, reload warning and reload control displayed; navigation stayed available",
+          "route_recovery": "Switching to healthy tool recovered successfully",
+          "reload_recovery": "Reload portal returned to healthy initial tool",
+          "test_server": "Stopped after verification",
+          "live_data": "No application API, account or database used by harness"
+        },
+        "installed_browser_acceptance": {
+          "routes_verified": [
+            "Condition inbox",
+            "Workspace settings",
+            "Reliability lab",
+            "Production workspace",
+            "AI investigations with deep-linked draft"
+          ],
+          "lazy_loading": "Opening workspace tool observed before settings/reliability/production content became available",
+          "investigation_state": "Awaiting Review · Version 1",
+          "captured_evidence": "Matched revision 2; historical trigger 13:06:53 GST; analysis snapshot 15:09:29 GST visibly preserved",
+          "data_changes": "None; no new readings, review decision, ownership change or maintenance action"
+        },
+        "github_commit": "6b6778f",
+        "limitations": "Asset-size reduction is not a measured latency guarantee. Off-device backups and broader production readiness remain separate work."
+      }
+    },
+    "notification_review_2026_11_27": {
+      "original_local_artifact": "outputs/Sentinel_Notification_Plan_Reviews/verification.json",
+      "record": {
+        "date": "2026-11-27",
+        "backend_tests_passed": 344,
+        "focused_notification_and_review_tests_passed": 34,
+        "frontend_tests_passed": 20,
+        "build": "passed including final checkbox layout correction",
+        "github_commit": "9831591",
+        "visual_checks": [
+          "Exact saved plan, author, bound rule and planned account identities visible",
+          "Current decision awaiting independent review; engineer cannot submit a decision",
+          "Unsaved plan edits show a review warning and were discarded without saving",
+          "Current recipient checks remain separate from historical decisions",
+          "Checkboxes align with their labels",
+          "No real planning decision was created"
+        ],
+        "runtime_notification_planning_reviews_created": 0,
+        "runtime_windows_activated": 0,
+        "limits": [
+          "Planning decisions only; no email destination authorization or delivery activation",
+          "No messages sent or queued; no real plan approved/rejected during verification",
+          "Recipient eligibility and future delivery authorization remain separate checks"
+        ]
+      }
+    },
+    "rehearsals_2026_11_27": {
+      "original_local_artifact": "outputs/Sentinel_Notification_Rehearsals/verification.json",
+      "record": {
+        "backend_tests": 362,
+        "focused_notification_tests": 52,
+        "frontend_tests": 20,
+        "frontend_build": "passed",
+        "installer_fixture": "passed including repeated install and local-edit protection",
+        "browser_verification": "Saved plan restored without saving edits; independent approval required; no rehearsals queued; unsaved-change guard checked",
+        "github_commit": "9bef9a0",
+        "runtime": {
+          "schema": "0022",
+          "existing_tables_preserved": 43,
+          "runtime_rehearsals": 0,
+          "runtime_simulation_events": 0,
+          "runtime_planning_reviews": 0,
+          "runtime_maintenance_activations": 0,
+          "simulation_plan_revision_preserved": 1,
+          "integrity": "ok",
+          "foreign_keys": "ok",
+          "javascript_assets_served": 20
+        }
+      }
+    }
+  }
+}

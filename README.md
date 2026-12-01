@@ -30,7 +30,7 @@ The following 15 development repositories are the project scope for this testing
 6. Healthcare-Operations-AI-Platform
 7. [ENTERPRISE-AI-PRODUCTION-SYSTEMS](projects/enterprise-ai-production-systems/README.md)
 8. [AI-Edge-Semiconductor-Career-Projects.](projects/ai-edge-semiconductor-career-projects/README.md)
-9. IndustrialAI-Sentinel
+9. [IndustrialAI-Sentinel](projects/industrialai-sentinel/README.md)
 10. [dubai-property-developers](projects/dubai-property-developers/README.md)
 11. [SupplyPilot-AI](projects/supplypilot-ai/README.md)
 12. [uae-banking-ai-control-platform](projects/uae-banking-ai-control-platform/README.md)
