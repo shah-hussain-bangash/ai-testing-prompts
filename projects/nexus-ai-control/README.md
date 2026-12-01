@@ -2,20 +2,79 @@
 
 Reviewed **1 December 2026 (Asia/Dubai)**. [Original project repository](https://github.com/shah-hussain-bangash/nexus-ai-control).
 
-This document contains testing information only. It inventories existing test names/types, checks, locations, commands and recorded evidence. **No application tests, browser walkthroughs, model calls or recovery drills were rerun for this review.** Inventory/link validation is not an application test pass. The original project was not modified.
+This document contains testing information only. It inventories existing test names/types, checks, locations, commands and recorded evidence. The original inventory review did not rerun application checks; the separately dated local acceptance section below records the subsequent checks actually executed. Inventory/link validation alone is not an application test pass. The original application source and deployed settings were not modified.
+
+## Local core acceptance — new run on 1 December 2026
+
+**Tested local development revision:** `f7b90590df8b4f3a9f07a9c33dc3539d7f5542b4`, version 0.16.2, schema 12. This is distinct from both published main and the earlier local inventory baseline below. Windows, Python 3.14.8, Node 24.21.0, npm 11.19.0 and Chrome 158.0.8127.37. CI declares Python 3.12/Node 22. No application source changes were needed. All runtime records were disposable/synthetic.
+
+### Automated checks executed
+
+| Test selection / type | What it verifies | Result | Location / command |
+| --- | --- | --- | --- |
+| Core API/security/runtime/recovery regression | Login/logout, CSRF/Origin, roles, tenant/environment scope, independent approvals, hash/policy/expiry binding, dispatch revalidation, idempotency, unknown-result reconciliation, local startup/Windows shutdown and recovery safeguards | **252 passed, 2 skipped, zero failures/errors; 117.919 s** | Existing `backend/tests` files in command below |
+| Durable execution regression | Review checkpoints, queued cancellation, uncertain effects, persisted cursor/claim recovery and concurrent flow workers | **16 passed; 8.413 s** | `backend/tests/test_durable.py`; `python -m pytest -q tests/test_durable.py --basetemp <new-dir> --junitxml <report>` |
+| Supplemental local boundary harness | `test_unusable_session_is_rejected[anonymous/disabled/expired/revoked]`; `test_competing_business_workers_and_repeat_dispatch_have_one_effect` verifies one connector effect and one execution-start/verified event | **5 passed; 2.666 s** | Local acceptance folder `test_acceptance_boundaries.py`, outside app checkout; `python -m pytest -q <acceptance-folder>/test_acceptance_boundaries.py --basetemp <new-dir> --junitxml <report>` |
+| Frontend unit/contract checks | Existing request builders, state contracts and bounded UI helpers | **206 passed, zero failed/skipped** | `frontend/tests/*.test.ts`; `npm.cmd test` from `frontend` |
+| Fresh installation/build validation | Fresh Python requirements and locked frontend installation, dependency consistency, TypeScript/Vite compilation, schema init/migrate | **Passed** at this scope | `python -m venv .venv`; `python -m pip install -r backend/requirements-dev.txt`; `python -m pip check`; frontend `npm.cmd ci`, `npm.cmd run build`; backend `python -m nexus.cli init`, `python -m nexus.cli migrate` |
+
+Core command, from the selected checkout's `backend`, using its new virtual environment and fresh writable test directories:
+
+```text
+python -m pytest -q tests/test_control_plane.py tests/test_session_context.py tests/test_runtime_context.py tests/test_core_environment_context.py tests/test_membership.py tests/test_operations.py tests/test_runtime_operations.py tests/test_runtime_signals.py tests/test_durable_attention.py tests/test_function_plans.py tests/test_proposal_origin.py tests/test_plan_proposals.py tests/test_local_runtime.py tests/test_windows_local_shutdown.py tests/test_isolated_recovery_copy.py tests/test_recovery_drill.py --basetemp <new-dir> --junitxml <report>
+```
+
+Skipped: `test_local_runtime.py::test_local_launcher_runs_api_worker_and_verified_action` is POSIX-specific; native Windows shutdown tests passed separately in this selection. `test_isolated_recovery_copy.py::test_dangling_destination_link_is_not_followed` needed unavailable Windows symlink privileges. Neither skip is a pass. The Starlette TestClient/httpx deprecation warning and Vite chunk-size advisory remain.
+
+Initial pytest setup could not access the shared Windows temp folder; workspace-local `--basetemp` resolved it. Initial dependency attempts were denied by execution/network permissions; scoped approved retries succeeded. One supplemental fixture used invalid `100` rather than the required `100.00`, correctly receiving 422; the fixture was corrected and all five final checks passed. Recovery harness import and process-identification mistakes were corrected before its final run. These initial failures are not hidden or counted as passing application tests.
+
+### Browser checks — separately executed through the real interface
+
+Requester Chrome and a separate reviewer in-app browser used independent cookie sessions. Checked local sign-in/out; required-purpose validation; allow, deny and approval-required decisions; exact payload/policy/hash review; self-review restriction; independent approval; worker result and reference; failed, unknown and reconciled states; saved state after refresh/navigation; permission feedback; keyboard Tab/Escape; and basic narrow-screen layout.
+
+The expired approval was a normal API-created disposable record whose expiry timestamp was deliberately moved into the past, then inspected in the browser. This is **simulated time**, not a full elapsed-duration test. The 390-pixel probe found document width 385; ledger content uses internal horizontal navigation. This is not an accessibility audit or broad device acceptance. No live IdP/MFA was exercised. Node/API tests are not substituted for these browser observations.
+
+| Sanitized screenshot | Test observation |
+| --- | --- |
+| [Self-review blocked](evidence/2026-12-01-self-review.jpg) | Requester sees disabled decision controls; server enforcement tested independently |
+| [Verified action](evidence/2026-12-01-verified.jpg) | Synthetic business reference and one execution attempt |
+| [Expired approval](evidence/2026-12-01-expired.jpg) | Expired UI state after simulated timestamp |
+
+### Restored-file integrity versus recovered-application usability
+
+The local `verify_native_recovery.py` harness ran the existing CLI sequence against the **stopped synthetic browser-state databases**, with a fresh ephemeral process key:
+
+```text
+python -m nexus.cli backup-encrypted --destination <new-private-archive> --quiesced
+python -m nexus.cli inspect-encrypted-backup --source <private-archive>
+python -m nexus.cli recover-encrypted-sqlite --source <private-archive> --destination <new-private-restore-dir>
+```
+
+It then started an isolated recovered API and worker and used normal loopback HTTP. **All 26 final checks passed.** Six action records, two approval bindings and pre-backup audit records survived; HTTP verified known business references, verified/denied/failed/expired states, one-attempt reconciliation, independent reviewer/hash/policy binding, anonymous 401 and auditor write 403. The separate business database retained exactly three committed synthetic effects. Worker-exit supervision and same-revision restart passed; a third schema-13 fixture was refused. Source workflow records remained unchanged.
+
+Measured seconds: backup **0.772**, integrity inspection **0.721**, restore copy **0.755**, recovered readiness **1.161**, worker-exit supervision **1.050**, compatible restart **1.126**, total exercise **10.829**. These are exercise durations, not accepted RPO/RTO. A valid archive or copied file alone does not prove usability. No production/customer database was restored; earlier-release rollback/cutover was not tested. The ephemeral key was discarded, so the retained archive is not an operational backup service.
+
+[Sanitized current-run results](evidence/local-core-acceptance-2026-12-01.json) record counts, skips, exact revision, scope and recovery checks. Raw JUnit/logs, replay harnesses and private runtime files remain local; no credentials, database contents or application code are published here. Earlier R1–R7 security-review runs and all historical reports below remain distinct; overlapping counts must not be added.
+
+### Planned or unverified acceptance
+
+Live AI/document quality, customer connectors, real IdP/MFA, PostgreSQL/cloud deployment, earlier-release cutover, sustained load, full accessibility/device assessment and external alert delivery were outside this selected local milestone. The original app/deployed settings were not changed.
+
+No matching PR-triggered Actions run was returned for the tested commit. [Application Actions](https://github.com/shah-hussain-bangash/nexus-ai-control/actions) and existing draft [PR #103](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/103) remain integration references, not proof for this tree: the tested local source has 25 later commits and a 149-file diff beyond that checked PR head. No merge occurred. Local workflow verification does not establish release integration or production readiness.
+
 
 ## Reviewed sources and result boundaries
 
 - **Published source:** GitHub default-branch snapshot [573a059](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/573a059b0f2d5390cf6b7659c9306c0c9a7fb948). It contains **85 backend pytest modules, 18 frontend Node test files, 1 demo-preview Node test file, 1 Chromium test module and 1 Rego test file**. These files contain **821 statically named test declarations**; parameterization, skipped fixtures and execution results are separate. A declaration count is neither a collected-case count nor a pass count.
 - **Newer local review source:** branch `codex/scoped-metrics-collector`, revision `cc250381e68eca4c904bdd2c1e328cdb0d389644`. It has 81 additional test files and 6 changed shared test files relative to the published snapshot, catalogued separately below. This is a different local development line, **not a claim that its code or results are on GitHub main**. It is not a superset: the published Chromium, HTTPS sandbox, CLI-init and staging-preflight test files are absent from that local checkout.
-- All result tables and screenshots below are **historical**. Their execution dates/revisions differ. Do not add overlapping runs together or apply their pass counts to another revision.
+- Except for the explicitly dated local acceptance section above, result tables and screenshots below are **historical**. Their execution dates/revisions differ. Do not add overlapping runs together or apply their pass counts to another revision.
 - Optional service tests exist even when they skip. A skipped PostgreSQL, OPA, Keycloak, native-console or filesystem-permission check is not a pass.
 
 ## Automated tests
 
 ### Commands and test environments
 
-Commands below are replay instructions, not commands executed during this review. Use a disposable checkout of the stated source baseline with its test dependencies. Source files are linked at the reviewed published revision; local-only paths deliberately have no fabricated GitHub link.
+Commands in the inventory below are replay instructions; only the explicitly dated local acceptance section above records newly executed commands. Use a disposable checkout of the stated source baseline with its test dependencies. Source files are linked at the reviewed published revision; local-only paths deliberately have no fabricated GitHub link.
 
 | Check | Working directory | Existing command | Test requirements / scope |
 | --- | --- | --- | --- |
