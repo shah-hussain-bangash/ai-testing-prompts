@@ -1868,6 +1868,22 @@ Each group links to its source file at the pinned revision. Names describe the t
 
 
 
+### Dynamically named and parameterized checks
+
+The following JavaScript test declarations generate names in loops and are not included in the static-name count. Open the source for the exact inputs and generated executions.
+
+| Test file | Dynamic test name template | What it checks |
+| --- | --- | --- |
+| [api-error-render.test.mjs](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/api-error-render.test.mjs#L43) | `renders a safe fallback for malformed API errors: ${JSON.stringify(body)}` | Fallback behavior for multiple malformed API errors. |
+| [auth.test.mjs](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/auth.test.mjs#L102) | `configuration rejects ${name}`; `callback rejects ${name} without creating a session`; `callback rejects ${name} before token exchange` | Entra configuration and callback rejection cases. |
+| [google-auth.test.mjs](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/google-auth.test.mjs#L100) | `configuration rejects ${name}`; `callback rejects ${name} without creating a session`; `callback rejects ${name} before token exchange`; `Google discovery rejects untrusted ${endpoint}` | Google sign-in configuration, callback and discovery cases. |
+| [passkey-bff.test.mjs](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/passkey-bff.test.mjs#L37) | `BFF rejects ${label} before API access` | Rejects multiple invalid passkey requests before API access. |
+| [uncertain-action-forms.test.mjs](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/uncertain-action-forms.test.mjs#L24) | `${component} requires a refresh after an uncertain response` | Requires refresh after interrupted actions across form types. |
+| [uncertain-administration.test.mjs](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/uncertain-administration.test.mjs#L40) | `${path} preserves status and requires a reload after an interrupted action` | Checks uncertain administrative actions. |
+| [workspace-table-names.test.mjs](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/workspace-table-names.test.mjs#L40) | `${view} gives its sample table an accessible name` | Checks sample table names across workspace views. |
+
+Pytest `parametrize` and unittest `subTest` cases are listed under their parent declarations above. Their input combinations and actual executed counts must be read from the linked source or a specific run report; no additional pass count is inferred.
+
 ### Selected individual test cases
 
 - [`test_full_human_reviewed_investigation_journey`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/tests/e2e/test_acceptance_journey.py): synthetic case intake through report, independent review and recovery.
