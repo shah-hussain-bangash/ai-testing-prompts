@@ -6,6 +6,28 @@ The published inventory covers 59 Python suite files at [revision `e0c51d2`](htt
 
 ## Automated tests
 
+### Additional default-branch browser acceptance suite
+
+The [`tests/browser/test_dashboard_acceptance.py`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/blob/bccd9c029dacedb735d731a8cc52943c0c145981/tests/browser/test_dashboard_acceptance.py) suite is present at default-branch revision [`bccd9c0`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/tree/bccd9c029dacedb735d731a8cc52943c0c145981). It is a **separate baseline** from the Power BI PR revision above. The suite uses Playwright/Chromium and a running local portal; it skips if Playwright is unavailable. The following are existing test declarations, not evidence of a completed run:
+
+| Test name | Browser check |
+| --- | --- |
+| `test_01_all_seven_domain_navigation` | Navigates the seven listed historical domain views. |
+| `test_02_72_capability_studio_search_and_tabs` | Checks capability studio navigation and tabs. |
+| `test_03_76_task_roadmap_search_filters_and_status` | Checks task search, workstream filtering and status wording. |
+| `test_04_ux_enhancement_navigation_and_keyboard_command` | Checks notification navigation and keyboard command-palette behavior. |
+| `test_05_studio_routes_are_not_presented_as_live` | Checks design-fixture warnings on studio routes. |
+| `test_06_mobile_menu_and_reflow` | Checks a mobile viewport and navigation menu. |
+| `test_07_original_aviation_and_property_routes` | Checks the root and Dubai property routes and main landmark. |
+| `test_08_palette_focus_trap_and_restoration` | Checks command-palette focus wrapping and restoration. |
+| `test_09_mobile_horizontal_reflow_of_roadmap_and_studios` | Checks horizontal reflow on mobile views. |
+| `test_10_real_reporting_explorer_filters_with_mocked_authenticated_response` | Checks reporting explorer filters using a mocked authenticated response. |
+| `test_11_historical_reporting_no_session_shows_unavailable` | Checks the unavailable state when no session is present. |
+
+From the original repository root, install Playwright and Chromium (`python -m pip install playwright`, then `python -m playwright install chromium`), start the local portal, and run `python -m unittest discover -s tests/browser -p 'test_*.py' -v`. The suite defaults to `http://127.0.0.1:13000`; `DATANEXUS_BASE_URL` can select a local test origin. On failure it may create screenshots in `data/dev/browser-acceptance` (configurable via `DATANEXUS_BROWSER_ARTIFACTS`). No verified screenshot or passing run for this suite was identified during this review; those conditional artifacts are not presented as results.
+
+
+
 Run these commands from the original repository root at the pinned revision. Substitute any listed filename in the focused command. The file links show the individual test names and assertions.
 
 ```bash
