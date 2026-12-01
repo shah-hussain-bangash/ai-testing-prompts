@@ -217,6 +217,19 @@ At a 390 × 844 CSS pixel viewport, each overview shortcut opened its expected v
 | Capability catalog | All 72 enterprise capabilities (`view=capabilities`) |
 | Security Center | Security & Governance (`view=security-studio`) |
 
+### Hosted keyboard navigation · 1 December 2026
+
+Browser keyboard check on the [hosted demo](https://datanexus-demo.onrender.com/sign-in) at [deployment commit `abaefba`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/abaefba1ed27df564646616e7764ed0a22d00fee). The portal drawer was checked at a 390 × 844 CSS pixel viewport.
+
+| Check | Observed result |
+| --- | --- |
+| Sign-in Tab order | **Passed.** Focus moved through Launch live demo, Username, Password, Show password, and Sign in. |
+| Password visibility with Enter | **Passed.** Enter activated both Show password and Hide password. |
+| First Tab with the portal drawer closed | **Failed.** Focus moved to the off-screen Close navigation menu button. |
+| Close the open drawer with Escape | **Failed.** Escape left the drawer open. The visible close button still worked with Enter. |
+
+To reproduce the drawer checks, open a fresh portal page in a mobile viewport and press Tab once. Then activate **Open menu** and press Escape. The expected behavior is for Tab to skip hidden drawer controls and for Escape to close the drawer.
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
