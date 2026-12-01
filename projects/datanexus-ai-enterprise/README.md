@@ -194,6 +194,18 @@ After Render woke from idle, the updated sign-in page loaded. The workspace over
 
 To repeat the browser check, open the [hosted sign-in page](https://datanexus-demo.onrender.com/sign-in), select **Launch live demo**, check the eight domain cards, and select **Sign out**. Reopen the workspace URL to check that it redirects to sign-in.
 
+### Hosted domain navigation and capability catalog · 1 December 2026
+
+These browser checks passed on the [hosted demo](https://datanexus-demo.onrender.com/sign-in) at [deployment commit `abaefba`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/abaefba1ed27df564646616e7764ed0a22d00fee).
+
+| Check | Observed result |
+| --- | --- |
+| Open all eight domain cards | Aviation opened Command Overview. Urban Mobility, Weather & Climate, Seismic Activity, Coastal Water Levels, River & Watershed, Dubai Property, and Energy Grid each opened Historical Analytics with the matching domain in the URL. |
+| Browse all capability workstreams | Eight workstreams rendered 72 unique capability IDs. In catalog order, their counts were 12, 8, 10, 10, 8, 7, 9, and 8. |
+| Search with no matches | The selected workstream displayed its no-results message for an unmatched query. |
+
+To repeat, launch the demo and open each card from **Overview**, returning to **Overview** between cards. Select **Browse 72 capability designs**, visit each workstream, and enter an unmatched value in **Search capabilities**.
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
