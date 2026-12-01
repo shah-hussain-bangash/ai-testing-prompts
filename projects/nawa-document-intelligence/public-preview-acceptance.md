@@ -43,6 +43,18 @@ These results cover the dashboard register and its search. Capability implementa
 
 The page-name gap is reproduced. Source inspection at the deployed revision found that page matching uses English navigation labels, while displaying translated labels. This run exercised navigation names and seeded record titles. Full-text retrieval and the quotation review workflow were outside its scope.
 
+## Bilingual workspace search fix
+
+**Run date** 1 December 2026, Asia/Dubai. Render deployed preview revision `c69aaf9e540b056103e98c9977b15ead95f7a7f8`. The earlier Arabic page-name gap was reproduced on the preceding revision and is retained above as historical evidence.
+
+Page search now indexes the English and Arabic navigation labels in both interface languages. Playwright in Chrome on Windows verified the behavior against a local Docker build and the public Render preview.
+
+- On the English interface, `doCuMenTs` and `المستندات` both found **Documents**. The case reference `PR-2026-1001` and the query `Supplier due diligence` still found the expected seeded records.
+- On the Arabic interface, `Documents` and `المستندات` both found **المستندات**. Selecting the result opened the documents page. `المشتريات التجريبي` still found the seeded Arabic document.
+- A separate live sign-in smoke check verified that incorrect credentials were rejected, the published demo credentials opened the dashboard, and the documents route retained the session.
+
+The search check covers page labels, case references, and document titles. Full-text retrieval and the full quotation review workflow were outside this run.
+
 ## Scope
 
 The initial run checked public sign-in, session behavior, two labels, and delivery of the two bundled synthetic files. The sample check verified the response and PDF signature. Extraction accuracy, Arabic search, the review workflow, load, and recovery were outside this run. The [testing inventory](README.md) describes those areas and distinguishes them from this public check.
