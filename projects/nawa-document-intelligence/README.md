@@ -1,8 +1,13 @@
 # NAWA Document Intelligence testing inventory
 
+[Public project portfolio](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio) · [Live demo](https://nawa-document-intelligence-demo.onrender.com/)
+
+The application source repository is private. Pinned source, CI, and report links that point to it require repository access. Historical revision references are preserved.
+
+
 Reviewed on **30 November 2026**; public evidence rechecked on **1 December 2026**. The original inventory covers implemented tests and checks in two NAWA codebases. It inspected source, configuration and existing evidence. The dated supplement records the later reference rerun separately.
 
-- **Public Python quotation demo** at [default-branch revision `bd59270`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/tree/bd59270b264e12eb2547a106fef5eb15af70269e). Run its commands in the public repository.
+- **Python quotation demo** at [default-branch revision `bd59270`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/tree/bd59270b264e12eb2547a106fef5eb15af70269e). Run its commands in an authorized checkout.
 - **Full NAWA portal** at local release **v0.6.6**, including follow-up changes through 30 November. The local source had no Git metadata. The published [portal snapshot `6ab697b`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/tree/6ab697bf155ee9ef61deae7cecf81382718c846e/portal) is older and lives under `portal/` at that revision. A linked portal source path identifies a file available in that snapshot. Plain paths describe files in the newer local source. Replaying the newer checks requires that local release source.
 
 Each existing test suite or check has one folder. A suite keeps its original individual test cases together. [Historical evidence](evidence/README.md) summarizes local reports without publishing private paths, identities, configuration or raw diagnostics.
@@ -11,7 +16,7 @@ Each existing test suite or check has one folder. A suite keeps its original ind
 
 | Group | Existing suites and checks |
 | --- | ---: |
-| [Public Python demo](automated/python-demo/README.md) | 17 |
+| [Python demo](automated/python-demo/README.md) | 17 |
 | [Portal CI and build checks](automated/portal-ci/README.md) | 3 |
 | [Portal pytest suites](automated/portal-pytest/README.md) | 39 |
 | [Portal browser journeys](automated/browser-journeys/README.md) | 12 |
