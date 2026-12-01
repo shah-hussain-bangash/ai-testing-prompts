@@ -6,7 +6,7 @@ This document contains testing information only. It inventories existing test na
 
 ## Reviewed sources and result boundaries
 
-- **Published source:** GitHub default-branch snapshot [573a059](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/573a059b0f2d5390cf6b7659c9306c0c9a7fb948). It contains **85 backend pytest modules, 18 Node test files, 1 Chromium test module and 1 Rego test file**. These files contain **816 statically named test declarations**; parameterization, skipped fixtures and execution results are separate. A declaration count is neither a collected-case count nor a pass count.
+- **Published source:** GitHub default-branch snapshot [573a059](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/573a059b0f2d5390cf6b7659c9306c0c9a7fb948). It contains **85 backend pytest modules, 18 frontend Node test files, 1 demo-preview Node test file, 1 Chromium test module and 1 Rego test file**. These files contain **821 statically named test declarations**; parameterization, skipped fixtures and execution results are separate. A declaration count is neither a collected-case count nor a pass count.
 - **Newer local review source:** branch `codex/scoped-metrics-collector`, revision `cc250381e68eca4c904bdd2c1e328cdb0d389644`. It has 81 additional test files and 6 changed shared test files relative to the published snapshot, catalogued separately below. This is a different local development line, **not a claim that its code or results are on GitHub main**. It is not a superset: the published Chromium, HTTPS sandbox, CLI-init and staging-preflight test files are absent from that local checkout.
 - All result tables and screenshots below are **historical**. Their execution dates/revisions differ. Do not add overlapping runs together or apply their pass counts to another revision.
 - Optional service tests exist even when they skip. A skipped PostgreSQL, OPA, Keycloak, native-console or filesystem-permission check is not a pass.
@@ -149,6 +149,18 @@ Commands here run from `frontend/`. These tests verify request/data/state helper
 | [frontend/tests/sessionContext.test.ts](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/573a059b0f2d5390cf6b7659c9306c0c9a7fb948/frontend/tests/sessionContext.test.ts) | Node unit/contract regression | context changes invalidate old requests while repeated discovery preserves the epoch; new sessions and identities reset the context; invalid discovery cannot replace it. | `node --experimental-strip-types --test tests/sessionContext.test.ts` |
 | [frontend/tests/supplierEvidence.test.ts](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/573a059b0f2d5390cf6b7659c9306c0c9a7fb948/frontend/tests/supplierEvidence.test.ts) | Node unit/contract regression | Python and browser canonical checksums match for Unicode and nested values; valid unsigned report retains unresolved outcome. | `node --experimental-strip-types --test tests/supplierEvidence.test.ts` |
 | [frontend/tests/uiHandoff.test.ts](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/573a059b0f2d5390cf6b7659c9306c0c9a7fb948/frontend/tests/uiHandoff.test.ts) | Node unit/contract regression | UI handoff round-trip preserves bounded records and complete review checklists; handoffs cannot move between account or organization scopes. | `node --experimental-strip-types --test tests/uiHandoff.test.ts` |
+
+### Published demo-preview Node tests
+
+The [`demo-preview/tests/runIntent.test.ts`](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/573a059b0f2d5390cf6b7659c9306c0c9a7fb948/demo-preview/tests/runIntent.test.ts) suite contains five Node tests of synthetic request-key and feedback behavior. It is separate from the 18 `frontend/` Node test files and is not included in the pinned [CI workflow](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/573a059b0f2d5390cf6b7659c9306c0c9a7fb948/.github/workflows/ci.yml).
+
+- `a new acknowledged intent gets a fresh key even with identical fields` — checks separate acknowledged requests get distinct keys.
+- `an uncertain response retains its key for a retry, including after commit` — checks recovery after a simulated lost response and prevents a duplicate simulated effect.
+- `different payloads do not share an uncertain request key` — checks retry keys remain separate.
+- `an incomplete acknowledgement must not retire the recovery key` — checks the key is retained when acknowledgement is incomplete.
+- `success feedback identifies the actual reference and independent review state` — checks displayed outcome and review messages.
+
+From `demo-preview/`, install its dependencies with `npm ci`, then run `npm test`; its [package script](https://github.com/shah-hussain-bangash/nexus-ai-control/blob/573a059b0f2d5390cf6b7659c9306c0c9a7fb948/demo-preview/package.json) uses Node's `--experimental-strip-types` test runner. No result for this suite was established during the inventory recheck.
 
 ### Browser and Rego suites
 
