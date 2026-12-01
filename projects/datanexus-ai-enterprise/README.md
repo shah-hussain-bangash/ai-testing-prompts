@@ -69,6 +69,17 @@ python scripts/verify_powerbi_snapshot.py --overview "<overview.json>" --taxi-pr
 
 Two focused runs in a local DataNexus checkout passed. The MTA recovery, restart-contract, resilience, and ledger-restore group passed **24 of 24** tests with `python -B -m unittest discover -s tests -p 'test_mta_re*.py' -v`. The five provider snapshot suites passed **16 of 16** tests with `python -B -m unittest discover -s tests -p 'test_*recent.py' -v`. These counts apply to the local checkout.
 
+### Local phase verification · 1 December 2026
+
+| Test and type | Recorded result |
+| --- | --- |
+| G2 source validation and replay · automated | **59 passed** across recent-source, MTA recovery, streaming, lakehouse and Spark contract suites. The host run passed 58 and skipped the PySpark runtime case. That case separately passed in the existing Spark 3.5.5 container using the synthetic fixture and no external network. |
+| G3 governed AI and access · automated | **27 passed** across the metrics assistant, model router, MTA investigation, human review, portal authorization and audit suites. |
+| G3 local model · synthetic acceptance | The warm `qwen3:8b` run under the normal five-second timeout met **2 of 6** expectations. Four supported questions returned no cited answer. Two unsupported questions abstained, including one rejected before model access. Evidence `work/datanexus-completion-rehearsal/local-ai-assistant-acceptance.json` in the local workspace. |
+| G4 portal load · synthetic in-process benchmark | **3,000 requests, zero failures**, with 10,000 seeded events and 1, 4, 12 and 24 workers. The overview endpoint p95 was **6.42 ms** at one worker and **415.87 ms** at 24 workers. Run `python -B scripts/benchmark_portal_reads.py --workers 1 4 12 24 --requests-per-route 250`. Evidence `work/datanexus-completion-rehearsal/portal-read-load.json`. |
+| G4/G5 monitoring and release checks · automated | **9 passed** across request metrics, alert rules, resource accounting and release-gate tests. The local gate still had **0 of 16 controls with approved evidence**. |
+| G5 local deployment · smoke check | Docker Compose validation passed. The local sign-in, capabilities and implementation routes each responded with HTTP 200. |
+
 ### Historical GitHub Actions results · 30 November 2026
 
 Four workflows succeeded on the pinned pull-request revision. The run links show the individual jobs and steps.
