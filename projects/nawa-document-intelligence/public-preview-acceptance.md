@@ -75,6 +75,22 @@ The two timings are single observations from opening Documents through polling f
 
 The rehearsal verified the printable report in the browser. It did not check a saved PDF, organization-managed identities, restart durability, or broader OCR accuracy. The preview uses shared synthetic identities and temporary data.
 
+## Public preview rejection and source-integrity checks
+
+**Run date** 1 December 2026, Asia/Dubai. Playwright API requests targeted the public Render preview at revision `c69aaf9e540b056103e98c9977b15ead95f7a7f8`. Three isolated API sessions used seeded Operations analyst, Operations reviewer, and Research analyst roles. A fourth context was anonymous. The checks reused the approved synthetic case from the browser workflow above.
+
+| Check | Observed result |
+| --- | --- |
+| Upload a file with a PDF extension but no PDF signature | HTTP 422 with an invalid-PDF message. |
+| Upload a valid one-page synthetic PDF generated in memory, outside the bundled samples | HTTP 422 with the public preview sample restriction message. |
+| Request the synthetic case report without signing in | HTTP 401. |
+| Request the Operations report and its two pinned originals using the Research analyst session | HTTP 404 for all three requests. |
+| Request both pinned originals using the Operations reviewer session | HTTP 200 for both. Each download matched the report's version 1 SHA-256 value after one source had been replaced with version 2. |
+| Request a quotation draft against version 1 of the now-version-2 source as the Operations analyst | HTTP 409 with a source-version change message. |
+| Submit an approval request as the Operations analyst | HTTP 403 on the previously approved synthetic case. The independent approval itself was exercised in the prior browser run. |
+
+These results apply to the tested public demo identities, tenant pair, and files. They do not establish organization-managed identity, exhaustive tenant isolation across other endpoints, or production upload controls.
+
 ## Scope
 
 The initial run checked public sign-in, session behavior, two labels, and delivery of the two bundled synthetic files. The sample check verified the response and PDF signature. Extraction accuracy, Arabic search, the review workflow, load, and recovery were outside this run. The [testing inventory](README.md) describes those areas and distinguishes them from this public check.
