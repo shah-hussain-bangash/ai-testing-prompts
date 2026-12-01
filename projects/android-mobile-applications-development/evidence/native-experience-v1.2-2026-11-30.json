@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "checks": [
+    "Local release signs in and opens the task-focused Home",
+    "Home metric opens the corresponding filtered case list",
+    "Encrypted account draft survives app process restart",
+    "Three-step case form saves through the authenticated API",
+    "Case tabs and decision-history loading work",
+    "Supplier cards show VAT-inclusive totals and evidence context",
+    "Report export remains available from the case action sheet",
+    "Document previews and filter sheet render",
+    "Chat composer submits follow-up questions",
+    "Arabic RTL Home and enlarged text remain usable",
+    "Sign out returns to native sign in"
+  ],
+  "count": 11
+}

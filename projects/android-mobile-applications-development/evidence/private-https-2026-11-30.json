@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "count": 9,
+  "checks": [
+    "HTTPS readiness with certificate verification",
+    "Authentication configuration over HTTPS",
+    "Existing account signs in over HTTPS",
+    "Authenticated workspace over HTTPS",
+    "Authenticated Android release metadata over HTTPS",
+    "Private APK download matches its published SHA-256 digest",
+    "HTTPS sign out",
+    "Signed-out session is rejected",
+    "Signed-out update download is rejected"
+  ],
+  "notice": "Credentials and session values are excluded."
+}

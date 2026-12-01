@@ -1,0 +1,71 @@
+Reusing configuration cache.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:generateLocalReleaseAssets UP-TO-DATE
+> Task :app:preLocalReleaseBuild UP-TO-DATE
+> Task :app:mergeLocalReleaseJniLibFolders UP-TO-DATE
+> Task :app:checkLocalReleaseDuplicateClasses UP-TO-DATE
+> Task :app:generateLocalReleaseBuildConfig UP-TO-DATE
+> Task :app:generateLocalReleaseResources UP-TO-DATE
+> Task :app:mergeLocalReleaseNativeLibs UP-TO-DATE
+> Task :app:packageLocalReleaseResources UP-TO-DATE
+> Task :app:stripLocalReleaseDebugSymbols UP-TO-DATE
+> Task :app:extractLocalReleaseNativeSymbolTables UP-TO-DATE
+> Task :app:mergeLocalReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileLocalRelease UP-TO-DATE
+> Task :app:processLocalReleaseNavigationResources UP-TO-DATE
+> Task :app:parseLocalReleaseLocalResources UP-TO-DATE
+> Task :app:checkLocalReleaseAarMetadata UP-TO-DATE
+> Task :app:generateLocalReleaseRFile UP-TO-DATE
+> Task :app:mapLocalReleaseSourceSetPaths UP-TO-DATE
+> Task :app:compileLocalReleaseNavigationResources UP-TO-DATE
+> Task :app:mergeLocalReleaseResources UP-TO-DATE
+> Task :app:createLocalReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksLocalRelease UP-TO-DATE
+> Task :app:processLocalReleaseMainManifest UP-TO-DATE
+> Task :app:processLocalReleaseManifest UP-TO-DATE
+> Task :app:processLocalReleaseManifestForPackage UP-TO-DATE
+> Task :app:processLocalReleaseResources UP-TO-DATE
+> Task :app:desugarLocalReleaseFileDependencies UP-TO-DATE
+> Task :app:mergeLocalReleaseStartupProfile UP-TO-DATE
+> Task :app:mergeExtDexLocalRelease UP-TO-DATE
+> Task :app:mergeLocalReleaseArtProfile UP-TO-DATE
+> Task :app:mergeLocalReleaseAssets UP-TO-DATE
+> Task :app:compressLocalReleaseAssets UP-TO-DATE
+> Task :app:extractLocalReleaseVersionControlInfo UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:optimizeLocalReleaseResources UP-TO-DATE
+> Task :app:collectLocalReleaseDependencies UP-TO-DATE
+> Task :app:sdkLocalReleaseDependencyData UP-TO-DATE
+> Task :app:validateSigningLocalRelease UP-TO-DATE
+> Task :app:writeLocalReleaseAppMetadata UP-TO-DATE
+> Task :app:writeLocalReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:compileLocalReleaseKotlin
+> Task :app:compressLocalReleaseJavaRes UP-TO-DATE
+> Task :app:mergeLocalReleaseJavaResource UP-TO-DATE
+> Task :app:compileLocalReleaseJavaWithJavac UP-TO-DATE
+> Task :app:generateLocalReleaseLintVitalReportModel
+> Task :app:dexBuilderLocalRelease
+> Task :app:mergeDexLocalRelease
+> Task :app:mergeLocalReleaseGlobalSynthetics UP-TO-DATE
+> Task :app:compileLocalReleaseArtProfile
+> Task :app:generateLocalReleaseLintReportModel
+> Task :app:lintVitalAnalyzeLocalRelease
+> Task :app:lintVitalReportLocalRelease SKIPPED
+> Task :app:lintVitalLocalRelease SKIPPED
+> Task :app:packageLocalRelease
+> Task :app:createLocalReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleLocalRelease
+> Task :app:lintAnalyzeLocalRelease
+
+> Task :app:lintReportLocalRelease
+Wrote HTML report to file:///[LOCAL_USER]/Documents/Codex/2026-11-27/how-t/outputs/NAWA-Android/app/build/reports/lint-results-localRelease.html
+Wrote SARIF report to file:///[LOCAL_USER]/Documents/Codex/2026-11-27/how-t/outputs/NAWA-Android/app/build/reports/lint-results-localRelease.sarif
+
+> Task :app:lintLocalRelease
+
+BUILD SUCCESSFUL in 49s
+52 actionable tasks: 11 executed, 41 up-to-date
+Configuration cache entry reused.
+NAWA 1.3.0 is available through the authenticated private update service.
+Signed local APK: build/local-release/NAWA-Local.apk
+Local use only. It retains this computer's development signing identity for updates.

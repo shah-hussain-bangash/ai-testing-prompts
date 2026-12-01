@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "checks": [
+    "Extracted-field evidence opens the unchanged original in the native text viewer",
+    "Final APK displays version 1.2.0 and verifies the local server",
+    "Final large-text navigation uses the short Cases label"
+  ],
+  "count": 3
+}

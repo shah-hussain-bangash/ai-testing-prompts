@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "count": 5,
+  "checks": [
+    "Private server is remembered before sign-in across a process restart",
+    "Connection failure offers a safe retry instead of a raw hostname error",
+    "Authenticated update check recognises the exact installed package",
+    "Screen-lock confirmation opens an encrypted read-only offline summary",
+    "Sign-out removes the saved offline summary"
+  ]
+}

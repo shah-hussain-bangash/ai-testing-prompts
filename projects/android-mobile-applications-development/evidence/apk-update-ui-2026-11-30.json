@@ -1,0 +1,10 @@
+{
+  "result": "passed",
+  "count": 4,
+  "checks": [
+    "Rejects a real APK signed by a different key",
+    "Rejects a download whose digest does not match",
+    "Accepts a different build signed by the installed app identity",
+    "Verified APK opens Android installation permission settings"
+  ]
+}

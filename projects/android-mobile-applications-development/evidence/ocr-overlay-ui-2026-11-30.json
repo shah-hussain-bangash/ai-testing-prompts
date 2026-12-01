@@ -1,0 +1,8 @@
+{
+  "result": "passed",
+  "count": 2,
+  "checks": [
+    "New scanned source opens with version-pinned OCR word highlighting",
+    "Source-word search preserves the PDF overlay controls"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "count": 7,
+  "checks": [
+    "Credential sign in opens updated native portal",
+    "A native answer report opens its exact Service Desk record",
+    "Feedback resolution requires a note and records an outcome",
+    "Analytics period selector and accessible chart values work",
+    "Security summary export and deployment controls render",
+    "UI-created report has persisted opened/started/resolved history and outcome",
+    "Sign out clears session and conversation"
+  ]
+}

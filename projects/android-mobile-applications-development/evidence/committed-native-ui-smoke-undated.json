@@ -1,0 +1,24 @@
+{
+  "result": "passed",
+  "count": 17,
+  "checks": [
+    "Branded native NAWA sign-in screen",
+    "Incorrect password stays on the sign-in screen with an error",
+    "Password entry is masked",
+    "Email/password authentication opens the native portal",
+    "Native portal view hierarchy; no embedded WebView",
+    "Native case creation uses the authenticated API",
+    "Native Documents screen",
+    "Native Knowledge assistant screen",
+    "Native Agent workflows screen",
+    "Native Analytics screen",
+    "Native Service desk screen",
+    "Native Security center screen",
+    "Native Audit trail screen",
+    "Native Settings screen",
+    "Native Overview screen",
+    "Arabic portal and RTL navigation",
+    "Sign-out returns to branded sign-in"
+  ],
+  "notice": "Passwords and account details are excluded from this report."
+}

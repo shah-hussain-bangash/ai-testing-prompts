@@ -34,6 +34,6 @@ The following 15 development repositories are the project scope for this testing
 10. [dubai-property-developers](projects/dubai-property-developers/README.md)
 11. [SupplyPilot-AI](projects/supplypilot-ai/README.md)
 12. [uae-banking-ai-control-platform](projects/uae-banking-ai-control-platform/README.md)
-13. Android-Mobile-Applications-Development
+13. [Android-Mobile-Applications-Development](projects/android-mobile-applications-development/README.md)
 14. AI-Projects-Development
 15. AI-Projects-Development-advanced

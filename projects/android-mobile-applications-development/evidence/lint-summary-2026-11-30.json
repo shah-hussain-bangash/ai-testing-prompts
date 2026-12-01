@@ -1,0 +1,9 @@
+{
+  "record_type": "summary extracted from an existing local lint report; not a new run",
+  "historical_date": "2026-11-30",
+  "source_report": "app/build/reports/lint-results-localRelease.txt",
+  "errors": 0,
+  "warnings": 24,
+  "hints": 2,
+  "limitation": "ObsoleteLintCustomCheck warned that lifecycle custom checks UnsafeLifecycleWhenUsage and RepeatOnLifecycleWrongUsage were skipped due to invalid lint APIs. Do not interpret the build as warning-free."
+}

@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "checks": [
+    "Native security export saves a valid nine-control JSON summary",
+    "Native PDF export saves a readable source-version-pinned procurement report",
+    "Final capability assessment chooser uses readable status labels"
+  ],
+  "pdf_pages": 4
+}
