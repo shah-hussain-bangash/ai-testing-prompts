@@ -18,7 +18,7 @@ The development list below tracks the full scope. A project can be in scope whil
 
 ## Development projects
 
-The following 15 development repositories are the project scope for this testing prompt collection. They include applications, automation workflows, website portfolios, and practical hardware engineering projects at different stages of development.
+The following 14 development repositories are the project scope for this testing prompt collection. They include applications, automation workflows, website portfolios, and practical hardware engineering projects at different stages of development.
 
 [AI test types checklist](docs/ai-test-types.md) covers the test types to consider during development. Project inventory links identify checks already implemented in that project.
 
@@ -36,4 +36,3 @@ The following 15 development repositories are the project scope for this testing
 12. [uae-banking-ai-control-platform](projects/uae-banking-ai-control-platform/README.md)
 13. [Android-Mobile-Applications-Development](projects/android-mobile-applications-development/README.md)
 14. AI-Projects-Development
-15. AI-Projects-Development-advanced
