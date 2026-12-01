@@ -206,6 +206,17 @@ These browser checks passed on the [hosted demo](https://datanexus-demo.onrender
 
 To repeat, launch the demo and open each card from **Overview**, returning to **Overview** between cards. Select **Browse 72 capability designs**, visit each workstream, and enter an unmatched value in **Search capabilities**.
 
+### Hosted mobile studio navigation · 1 December 2026
+
+At a 390 × 844 CSS pixel viewport, each overview shortcut opened its expected view with no horizontal page overflow. After each visit, **Open menu** → **Overview** returned to the domain cards and closed the mobile drawer.
+
+| Shortcut | Verified view |
+| --- | --- |
+| Power BI Studio | Power BI Studio (`view=powerbi-studio`) |
+| AI & Agents | AI & Agent Operations (`view=ai-studio`) |
+| Capability catalog | All 72 enterprise capabilities (`view=capabilities`) |
+| Security Center | Security & Governance (`view=security-studio`) |
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
