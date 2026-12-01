@@ -16,6 +16,18 @@
 | English sample | Open [English sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-en.pdf). | HTTP 200, `application/pdf`, and a valid PDF signature. |
 | Arabic sample | Open [Arabic sample](https://nawa-document-intelligence-demo.onrender.com/samples/scanned-quotation-ar.pdf). | HTTP 200, `application/pdf`, and a valid PDF signature. |
 
+## Dashboard register follow-up
+
+**Run date** 1 December 2026, Asia/Dubai. A separate Playwright run used Chrome on Windows, a fresh browser context, and the default analyst role on the same public preview.
+
+| Check | How to reproduce | Observed result |
+| --- | --- | --- |
+| English register | On **Overview**, find **38 capabilities to build and verify**. In **Search the register**, enter `CURRENCY AND VAT`. Expect the quotation comparison entry. | All 38 list entries were visible before searching. The uppercase query returned exactly one result, **Compare quotations and check totals, currency and VAT**. |
+| Arabic register | Use the header language switch, then search for `العملة والضريبة` in **بحث في السجل**. | The page switched to right-to-left, all 38 list entries were visible, and the query returned exactly one result, **مقارنة العروض والتحقق من الإجماليات والعملة والضريبة**. |
+| Empty results and reset | Search for `nawa-no-match-3827` in English or `لايوجد٨٢٧` in Arabic, then clear the field. | Both views showed the localized no-results message. Clearing the search restored all 38 entries. |
+
+These results cover the dashboard register and its search. Capability implementation and workspace-wide search require separate verification.
+
 ## Scope
 
-This run checked public sign-in, session behavior, two labels, and delivery of the two bundled synthetic files. The sample check verified the response and PDF signature. Extraction accuracy, Arabic search, the review workflow, load, and recovery were outside this run. The [testing inventory](README.md) describes those areas and distinguishes them from this public check.
+The initial run checked public sign-in, session behavior, two labels, and delivery of the two bundled synthetic files. The sample check verified the response and PDF signature. Extraction accuracy, Arabic search, the review workflow, load, and recovery were outside this run. The [testing inventory](README.md) describes those areas and distinguishes them from this public check.
