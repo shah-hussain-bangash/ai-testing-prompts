@@ -2,6 +2,8 @@
 
 [Public project portfolio](https://github.com/shah-hussain-bangash/nawa-document-intelligence-portfolio) · [Live demo](https://nawa-document-intelligence-demo.onrender.com/)
 
+[Public preview acceptance and reproduction steps](public-preview-acceptance.md)
+
 The application source repository is private. Pinned source, CI, and report links that point to it require repository access. Historical revision references are preserved.
 
 
