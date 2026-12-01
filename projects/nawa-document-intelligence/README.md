@@ -1,6 +1,6 @@
 # NAWA Document Intelligence testing inventory
 
-Reviewed on **30 November 2026**; public evidence rechecked on **1 December 2026**. This inventory covers implemented tests and checks in two NAWA codebases. The review inspected source, configuration and existing evidence. No tests were rerun for this inventory. All results cited below are historical.
+Reviewed on **30 November 2026**; public evidence rechecked on **1 December 2026**. The original inventory covers implemented tests and checks in two NAWA codebases. It inspected source, configuration and existing evidence. The dated supplement records the later reference rerun separately.
 
 - **Public Python quotation demo** at [default-branch revision `bd59270`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/tree/bd59270b264e12eb2547a106fef5eb15af70269e). Run its commands in the public repository.
 - **Full NAWA portal** at local release **v0.6.6**, including follow-up changes through 30 November. The local source had no Git metadata. The published [portal snapshot `6ab697b`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/tree/6ab697bf155ee9ef61deae7cecf81382718c846e/portal) is older and lives under `portal/` at that revision. A linked portal source path identifies a file available in that snapshot. Plain paths describe files in the newer local source. Replaying the newer checks requires that local release source.
@@ -26,3 +26,22 @@ The inventory contains **113** documented suites and checks. The planned accepta
 ## Later published test evidence
 
 [Additional local synthetic browser, identity, quotation and recovery checks](evidence/README.md#additional-published-synthetic-checks--30-november1-december-2026) were published after the original inventory. They are recorded separately from the 113-suite count above. The linked timed review study remains planned.
+
+## Portal v0.6.6 reference verification — 1 December 2026
+
+This dated supplement covers the published portal at [`b461012`](https://github.com/shah-hussain-bangash/nawa-document-intelligence/commit/b461012d556b52504f212a1a750b2e2e8929836e), derived from `6ab697b`. The 113-item inventory above retains its original scope. The [reproduction and fixture setup](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/7da11e21fc778430e557db4fb3fc0a0c5d5d0194/portal/PORTFOLIO-REFERENCE.md), [dated results and Chromium report screenshot](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/7da11e21fc778430e557db4fb3fc0a0c5d5d0194/portal/PORTFOLIO-VERIFICATION-20261201.md) and [hosted workflow](https://github.com/shah-hussain-bangash/nawa-document-intelligence/actions/runs/46612991723) describe separate execution scopes.
+
+| Implemented check | Method and observed result |
+| --- | --- |
+| Locked Python integration suites | `python -m pytest -q -rs --tb=short`. Windows recorded **234 passed and 4 skipped** with optional OCR tooling unavailable. The Linux OCR image recorded **237 passed and 1 skipped** for a Windows-only test. The mixed-PDF test now creates its own text and blank pages. |
+| Public Compose HTTP journey | Run the [synthetic rehearsal](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/b461012d556b52504f212a1a750b2e2e8929836e/portal/scripts/rehearse_quotation.py) against a disposable local stack. Verified bilingual intake and page-backed extraction, reviewer independence, decimal comparison, stale source and decision rejection, new-session persistence and pinned originals. Negative results assert HTTP status by case. |
+| Restore and network recovery | Follow the [recovery runbook](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/7da11e21fc778430e557db4fb3fc0a0c5d5d0194/portal/RECOVERY-REHEARSAL.md). Dated local results verified recovery after API/worker restart, after changing the API address, and after restoring PostgreSQL plus original evidence into another stack. The hosted job runs the restart scenario. |
+| Build and schema | Frontend build, local image builds and a fresh SQLite migration succeeded. PostgreSQL was bootstrapped by Compose. Hosted CI completed successfully for the reference pull request. |
+
+**Repeatable testing prompts**
+
+1. **Source grounding.** For each labeled English or Arabic quotation fixture, return normalized fields, the page and the exact supporting phrase. Fail the check if a value lacks evidence or the original hash changes. Compare extracted and reviewed values before comparing totals.
+2. **Authorization and staleness.** Repeat an analyst's valid action as an unauthorized tenant or reviewer where applicable. Confirm the observed HTTP result. Change a source or case revision and submit the stale revision. Verify that no invalid approval or replacement was accepted.
+3. **Persistence.** After restart or restore, sign in through a fresh reviewer session and compare the report's recorded revision and the downloaded source hashes to the receipt. Use a fixture withdrawn before backup to verify it remains inaccessible.
+
+These are evaluation instructions for tests already implemented in the stated scope. The report screenshot is supplemental browser evidence. The reference run uses synthetic text and demo identities. Historical IdP evidence and a future scanned-document browser workflow retain separate scope. [Desktop test results](https://github.com/shah-hussain-bangash/nawa-document-intelligence/blob/102f1ab2a67eb818044829b33d439a71cf6f23f2/desktop/VALIDATION.md) are historical Windows WPF and dedicated-backend evidence.
