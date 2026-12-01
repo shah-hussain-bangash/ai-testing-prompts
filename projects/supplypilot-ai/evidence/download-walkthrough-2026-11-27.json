@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "download_sha256": "7bc81a89e67f56d246009ef0f8f556036cabfa6f7580c5649d9343d0bb5df28e",
+  "source_revision": 1,
+  "latest_download_audit": {
+    "id": "92636825-a331-43f6-8c21-083c336725a7",
+    "actor": "technical",
+    "at": "2026-11-27T05:03:37.540715+00:00",
+    "action": "document.downloaded"
+  },
+  "saved_reviews": 3,
+  "procurement_counts": {
+    "plan": 0,
+    "order": 0,
+    "exception": 0
+  },
+  "commit": "48bb8bda4356fc341de01b34683517b71f2151d6",
+  "scope": "Local downloaded synthetic PDF and read-only preview audit verification"
+}

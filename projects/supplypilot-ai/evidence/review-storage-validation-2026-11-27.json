@@ -1,0 +1,29 @@
+{
+  "commit": "22060f2c9f2315c4b28f91bf1479e9423ae0be7a",
+  "pull_request": "https://github.com/shah-hussain-bangash/SupplyPilot-AI/pull/30",
+  "backend": {
+    "passed": 271,
+    "skipped_real_ocr": 3
+  },
+  "postgres_checks": 1853,
+  "migration": "0014_evidence_review_history",
+  "table_count": 23,
+  "tenant_table_count": 22,
+  "concurrency": true,
+  "restore": true,
+  "installed_database": "unchanged",
+  "running_previews": "unchanged",
+  "merged": false,
+  "deployed": false,
+  "hosted_ci": {
+    "url": "https://github.com/shah-hussain-bangash/SupplyPilot-AI/actions/runs/45946206737",
+    "commit": "22060f2c9f2315c4b28f91bf1479e9423ae0be7a",
+    "conclusion": "success",
+    "jobs_passed": 4,
+    "postgres_checks": 1853,
+    "browser_checks": 55,
+    "evidence_contracts": 39,
+    "frontend_build": "passed",
+    "backend_and_required_real_ocr": "passed"
+  }
+}
