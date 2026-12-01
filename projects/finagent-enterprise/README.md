@@ -217,6 +217,8 @@ These results are historical and apply only to the stated revision and environme
 | [Mutation verification](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/docs/05-testing-evidence/18-MUTATION-VERIFICATION.md) | Documents a prior mutation misclassification and a user-reported focused rerun catching one snapshot mutation; not a rerun of all 82 mutations. |
 | [Testing evidence register](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/docs/05-testing-evidence/12-TESTING-AND-EVIDENCE-REGISTER.md) · [Synthetic acceptance record](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/docs/05-testing-evidence/14-SYNTHETIC-ACCEPTANCE-RECORD.md) | Prior results, procedures, failed attempts and scope limitations. |
 
+[Historical release evidence](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/docs/05-testing-evidence/13-CURRENT-STATUS-AND-RELEASE-EVIDENCE.md) and the [local CI lint observation](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/docs/05-testing-evidence/16-LOCAL-CI-LINT-CHECK.md) provide further historical checks and their limits.
+
 GitHub-hosted JUnit artifacts are linked from the corresponding Actions runs and may expire. No verified testing screenshot was identified in the committed testing evidence; product interface images are not included as test evidence.
 
 ## Planned tests and evidence — not established as passed
