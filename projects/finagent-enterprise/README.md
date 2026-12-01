@@ -1,6 +1,6 @@
 # FinAgent Enterprise — testing inventory
 
-Reviewed **1 December 2026**. Original project: [https://github.com/shah-hussain-bangash/finagent-enterprise](https://github.com/shah-hussain-bangash/finagent-enterprise). This document records testing information only. It does not copy application code. The source inventory below is pinned to published [branch revision `ca9dce0`](https://github.com/shah-hussain-bangash/finagent-enterprise/tree/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0) on `fix/infra-validation` ([pull request #8](https://github.com/shah-hussain-bangash/finagent-enterprise/pull/8)). It is not the default branch. The original local checkout also has uncommitted changes; those are identified separately. No tests were run for this inventory.
+Reviewed and rechecked **1 December 2026**. Original project: [https://github.com/shah-hussain-bangash/finagent-enterprise](https://github.com/shah-hussain-bangash/finagent-enterprise). This document records testing information only. It does not copy application code. The source inventory below is pinned to published [branch revision `ca9dce0`](https://github.com/shah-hussain-bangash/finagent-enterprise/tree/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0) on `fix/infra-validation` ([pull request #8](https://github.com/shah-hussain-bangash/finagent-enterprise/pull/8)). It is not the default branch. The original local checkout also has uncommitted changes; those are identified separately. No tests were run for this inventory.
 
 ## Automated tests
 
@@ -169,6 +169,21 @@ The table lists existing **test suites by file**. The count is the number of tes
 | [`workflow-uncertain-state.test.mjs`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/workflow-uncertain-state.test.mjs) | 2 | Checks workflow uncertain state. |
 | [`workspace-table-names.test.mjs`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/apps/web/tests/workspace-table-names.test.mjs) | 1 | Checks workspace table names. |
 
+### Terraform and CI verification checks
+
+- [`infra/terraform/tests/secret_access.tftest.hcl`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/infra/terraform/tests/secret_access.tftest.hcl) — six mock-provider Terraform plan tests:
+  - `default_grants_no_secret_access`: checks secret access is opt-in and four workload identities are defined.
+  - `explicit_grants_are_separate`: checks only named workload/secret grants and secret-level reader scope.
+  - `reject_unknown_workload`: rejects an unrecognized workload.
+  - `reject_case_duplicate_names`: rejects duplicate names differing only by case.
+  - `reject_invalid_secret_name`: rejects an invalid secret name.
+  - `normalize_secret_name_case`: checks case normalization in the grant key and scope.
+  Run from `infra/terraform`: `terraform init -backend=false -lockfile=readonly -input=false -no-color`, then `terraform test -no-color`. The tests use a mock provider; they do not verify deployed Azure resources.
+- [`infra/helm/verify_render.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/infra/helm/verify_render.py): checks rendered migration/bootstrap and related Helm configuration with synthetic values. From the project root: `helm lint infra/helm/finagent` and `python infra/helm/verify_render.py --helm helm`; Helm and PyYAML are required.
+- [`scripts/check_parser_isolation.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/scripts/check_parser_isolation.py): runs a synthetic parser isolation check. From the project root: `python scripts/check_parser_isolation.py`; the configured parser runtime is required.
+- [`scripts/check_access_explanation.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/scripts/check_access_explanation.py), [`scripts/check_role_catalog.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/scripts/check_role_catalog.py), [`scripts/check_workflow_diagnostics.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/scripts/check_workflow_diagnostics.py) and [`scripts/check_promotion_readiness.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/scripts/check_promotion_readiness.py): standalone mocked unit/route checks. From the project root, run the individual script with the repository root as its argument, for example `python scripts/check_role_catalog.py .`; these are separate from the standard pytest selections.
+- CI checks [`scripts/verify_browser_report.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/scripts/verify_browser_report.py) and [`scripts/verify_integration_report.py`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/scripts/verify_integration_report.py) validate their respective JUnit reports. The pinned [CI workflow](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/.github/workflows/ci.yml) also specifies contract drift checks, dependency/security scans, Terraform validation and Helm checks; these are checks, not evidence of a live deployment.
+
 ### Selected individual test cases
 
 - [`test_full_human_reviewed_investigation_journey`](https://github.com/shah-hussain-bangash/finagent-enterprise/blob/ca9dce07a1b2686c6c1102eb93c9fd76043a53d0/tests/e2e/test_acceptance_journey.py): synthetic case intake through report, independent review and recovery.
@@ -197,7 +212,15 @@ From `apps/web` after installing the pinned Node dependencies: `npm run test:ui`
 
 ### Local, uncommitted testing work
 
-The inspected checkout contains additional uncommitted case-note and evidence-search tests, including `tests/unit/test_snapshot_drift.py`, `apps/web/tests/evidence-search-action.test.mjs`, and case-note integration tests in `tests/integration/test_documents_evidence.py`. These additions are not part of the pinned published revision and do not yet have stable GitHub source links. They should not be counted as hosted CI coverage of `ca9dce0`.
+The inspected checkout contains additional **uncommitted, local-only** tests. The names below are not included in published revision `ca9dce0`, have no stable GitHub source links, and are not hosted CI evidence for that revision:
+
+- `tests/unit/test_snapshot_drift.py::test_snapshot_drift_detects_removed_changed_and_new_sources` — detects removed, changed and new sources; `tests/unit/test_case_evidence_search.py::test_large_evidence_object_reports_that_search_was_limited` — reports a bounded search.
+- `tests/integration/test_documents_evidence.py`: `test_case_notes_are_scoped_idempotent_and_audited_without_body`, `test_case_note_followup_preserves_parent_and_is_case_scoped`, `test_case_notes_require_and_audit_configured_step_up`, `test_case_note_history_pages_remain_stable_when_new_note_is_added`, and `test_case_note_retention_preview_requires_rule_and_respects_hold` cover note access, follow-up, MFA, pagination and a non-deleting retention preview.
+- The same integration file adds `test_snapshot_drift_detects_a_source_no_longer_current`, `test_evidence_summary_omits_content_without_changing_gaps`, `test_case_evidence_search_audits_metadata_without_search_text`, and `test_case_evidence_search_limits_current_items` for removed sources, summary responses, audit privacy and bounded/source-filtered search.
+- `tests/integration/test_aml_workflow.py` adds `test_submission_rejects_a_removed_snapshot_source`, `test_review_rejects_a_removed_snapshot_source`, and `test_finalization_rejects_a_removed_snapshot_source` for three review-gate stages.
+- `apps/web/tests/evidence-search-action.test.mjs` covers valid results, source-filter forwarding and rejection, malformed results and session expiry. Local additions in `api-error-render.test.mjs`, `approval-review-context.test.mjs`, `case-evidence-availability.test.mjs`, `case-return.test.mjs` and `uncertain-action-forms.test.mjs` cover retention preview validation, drift guidance, evidence selection, safe note return and uncertain action recovery.
+
+Run local Python additions with `python -m pytest tests/unit/test_snapshot_drift.py` or `python -m pytest tests/integration/test_documents_evidence.py` using the verified disposable database; run the local web action tests from `apps/web` with `node --test tests/evidence-search-action.test.mjs`. These commands require the local uncommitted files. No new test run was performed during this recheck.
 
 ## Manual checks
 
