@@ -31,7 +31,7 @@ The following 15 development repositories are the project scope for this testing
 7. ENTERPRISE-AI-PRODUCTION-SYSTEMS
 8. AI-Edge-Semiconductor-Career-Projects.
 9. IndustrialAI-Sentinel
-10. dubai-property-developers
+10. [dubai-property-developers](projects/dubai-property-developers/README.md)
 11. SupplyPilot-AI
 12. uae-banking-ai-control-platform
 13. Android-Mobile-Applications-Development
