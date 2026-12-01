@@ -117,6 +117,10 @@ A one-off PowerShell HTTP check passed against the [Render demo](https://datanex
 | Public audit route | `GET /api/portal/audit` returned HTTP 404. |
 | Sign-out | `POST /api/auth/logout` returned HTTP 200. A subsequent `GET /api/auth/me` with the same cookie jar returned HTTP 401. |
 
+### Hosted release smoke retest · 1 December 2026
+
+**Passed** on [release commit `477c43f`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/477c43f1a31f478a5cc32b3e86a5fd49dad296cf). The Python visitor smoke test below and the supplementary HTTP checks exited with code 0. The retest verified sign-in, eight domain cards, catalog access, audit route availability (HTTP 404), and session invalidation on sign-out. A fresh signed-out request to a filtered historical view preserved its full destination in the sign-in redirect. The sign-in background, project illustration, and logo each returned HTTP 200 with WebP content type.
+
 #### Repeat the hosted smoke test
 
 Save the following as `check-public-demo.py` and run `python check-public-demo.py` with Python 3. The script uses a fresh cookie jar and the published read-only visitor credentials. It requires no third-party Python packages.
