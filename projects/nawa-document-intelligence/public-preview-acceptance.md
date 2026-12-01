@@ -28,6 +28,21 @@
 
 These results cover the dashboard register and its search. Capability implementation and workspace-wide search require separate verification.
 
+## Workspace search follow-up
+
+**Run date** 1 December 2026, Asia/Dubai. This separate Playwright run used Chrome on Windows and the seeded analyst role on the same public preview. Open the search in the portal header for these checks.
+
+| Check | Query | Observed result |
+| --- | --- | --- |
+| English page | `doCuMenTs` | The **Documents** page appeared. |
+| English case | `Cloud infrastructure renewal` | The seeded case appeared with reference `PR-2026-1001`. |
+| English document | `Supplier due diligence` | **Supplier due diligence checklist** appeared. |
+| English empty results | `d9z-nawa-search-nomatch` | **No results found** appeared. Pressing Escape closed the dialog. |
+| Arabic document | Switch to Arabic and enter `المشتريات التجريبي`. | The seeded Arabic document **دليل المشتريات التجريبي** appeared. |
+| Arabic page | In Arabic, enter `المستندات`. Then enter `Documents`. | The Arabic page label returned no matching page. The English term returned the translated page link, which opened the documents route. |
+
+The page-name gap is reproduced. Source inspection at the deployed revision found that page matching uses English navigation labels, while displaying translated labels. This run exercised navigation names and seeded record titles. Full-text retrieval and the quotation review workflow were outside its scope.
+
 ## Scope
 
 The initial run checked public sign-in, session behavior, two labels, and delivery of the two bundled synthetic files. The sample check verified the response and PDF signature. Extraction accuracy, Arabic search, the review workflow, load, and recovery were outside this run. The [testing inventory](README.md) describes those areas and distinguishes them from this public check.
