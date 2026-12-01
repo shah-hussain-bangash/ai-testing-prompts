@@ -117,6 +117,58 @@ A one-off PowerShell HTTP check passed against the [Render demo](https://datanex
 | Public audit route | `GET /api/portal/audit` returned HTTP 404. |
 | Sign-out | `POST /api/auth/logout` returned HTTP 200. A subsequent `GET /api/auth/me` with the same cookie jar returned HTTP 401. |
 
+#### Repeat the hosted smoke test
+
+Save the following as `check-public-demo.py` and run `python check-public-demo.py` with Python 3. The script uses a fresh cookie jar and the published read-only visitor credentials. It requires no third-party Python packages.
+
+```python
+import http.cookiejar
+import json
+import time
+from urllib.error import HTTPError
+from urllib.request import Request, build_opener, HTTPCookieProcessor
+
+base = "https://datanexus-demo.onrender.com"
+client = build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+def request(path, expected, *, method="GET", payload=None):
+    headers = {"Origin": base} if method == "POST" else {}
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode()
+    try:
+        response = client.open(Request(base + path, data, headers, method=method), timeout=60)
+    except HTTPError as error:
+        response = error
+    with response:
+        if response.status != expected:
+            raise RuntimeError(f"{path}: expected {expected}, received {response.status}")
+        return response.read()
+
+for attempt in range(12):
+    if b"Launch live demo" in request("/sign-in", 200):
+        break
+    if attempt == 11:
+        raise RuntimeError("Render did not finish starting")
+    time.sleep(5)
+
+request("/api/auth/login", 200, method="POST",
+        payload={"username": "demo", "password": "DataNexus-Preview-2026"})
+assert json.loads(request("/api/auth/me", 200))["role"] == "demo_viewer"
+workspace = request("/workspaces", 200)
+assert workspace.count(b'class="nx-home-tile"') == 8
+assert b"Browse 72 capability designs" in workspace
+request("/api/portal/overview", 200)
+request("/api/portal/catalog", 200)
+request("/api/portal/audit", 404)
+request("/api/auth/logout", 200, method="POST")
+request("/api/auth/me", 401)
+print("PASS: visitor login, eight domains, catalog, public audit route, and sign-out.")
+```
+
+**Recorded result · 1 December 2026.** The script completed with exit code 0 against the hosted demo.
+
 ## Manual checks and local rehearsals
 
 These are historical observations. Local filenames identify the source records. The screenshots below are existing published evidence.
