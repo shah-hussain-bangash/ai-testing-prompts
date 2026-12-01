@@ -27,7 +27,7 @@ The following 14 development repositories are the project scope for this testing
 3. [nexus-ai-control](projects/nexus-ai-control/README.md)
 4. [aviation-intelligence-nexus](projects/aviation-intelligence-nexus/README.md) · [Evaluation report](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/blob/07157fec1fb2c27b8e7a6c98699a5ee80e743113/docs/reports/Delay_v2.json) · [Testing inventory](projects/aviation-intelligence-nexus/README.md)
 5. [DataNexus-AI-Enterprise](projects/datanexus-ai-enterprise/README.md) · [Reporting integrity evidence](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/blob/360021d7ce2ddcfd4b49faad75b2bf09e066858c/README.md#power-bi-data-analysis-report)
-6. Healthcare-Operations-AI-Platform
+6. [Healthcare-Operations-AI-Platform](projects/healthcare-operations-ai-platform/README.md)
 7. [ENTERPRISE-AI-PRODUCTION-SYSTEMS](projects/enterprise-ai-production-systems/README.md)
 8. [AI-Edge-Semiconductor-Career-Projects.](projects/ai-edge-semiconductor-career-projects/README.md)
 9. [IndustrialAI-Sentinel](projects/industrialai-sentinel/README.md)
