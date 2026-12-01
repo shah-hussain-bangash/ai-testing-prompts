@@ -43,6 +43,10 @@ Run the Power BI suite group with `python -m unittest discover -s tests -p "test
 python scripts/verify_powerbi_snapshot.py --overview "<overview.json>" --taxi-preview "<reporting_preview.json>"
 ```
 
+### Local feed verification · 1 December 2026
+
+Two focused runs in a local DataNexus checkout passed. The MTA recovery, restart-contract, resilience, and ledger-restore group passed **24 of 24** tests with `python -B -m unittest discover -s tests -p 'test_mta_re*.py' -v`. The five provider snapshot suites passed **16 of 16** tests with `python -B -m unittest discover -s tests -p 'test_*recent.py' -v`. These counts apply to the local checkout.
+
 ### Historical GitHub Actions results · 30 November 2026
 
 Four workflows succeeded on the pinned pull-request revision. The run links show the individual jobs and steps.
@@ -84,6 +88,8 @@ These are historical observations. Local filenames identify the source records. 
 | Production readiness · local automated gate | On 1 December 2026, **4 of 4** release-gate unit tests passed. A separate audit of the local evidence set reported **blocked, 0 of 16 controls with approved evidence**. Commands are in the Automated tests section. |
 | MTA ledger backup and restore · synthetic local rehearsal | The restored ledger reconciled **3 requests and 2 decisions**. The record does not specify the run date. Evidence `outputs/G4_MTA_Review_Restore_Evidence.json`. |
 | Portal read and rollback · synthetic local rehearsals | The in-process baseline recorded **540 requests and zero failures**. Separate Docker records marked the API image, configuration, web entry point and review-ledger rollbacks as verified. Evidence `outputs/G4_Portal_Read_Baseline.json` and `outputs/G5_Portal_*Rollback.json`. |
+
+| MTA broker restart · synthetic local integration | On 1 December 2026, the dedicated single-node Redpanda container restarted. The stored record at offset 0 and the consumer group's committed next offset 1 survived. A new record was published and read at offset 1. The lab used `scripts/mta_restart_lab.py --phase prepare` and `--phase verify` around an explicit container restart. Evidence `work/datanexus-mta-restart-lab-d6ebc2e9/verification.json` in the local testing workspace. |
 
 ### Historical testing screenshots · 27 November 2026
 
