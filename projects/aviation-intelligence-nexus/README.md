@@ -1,6 +1,6 @@
 # Aviation Intelligence Nexus testing inventory
 
-Reviewed **1 December 2026**. This is a static inventory of existing tests and recorded checks; no tests were rerun for this document.
+Reviewed and default-branch evidence rechecked **1 December 2026**. This is a static inventory of existing tests and recorded checks; no tests were rerun for this document.
 
 - Original project repository: [shah-hussain-bangash/aviation-intelligence-nexus](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus)
 - Source revision reviewed: [2dc200b — integration/workload-review-signals](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/tree/2dc200bbd4f7213e27df3e587f7ccd4a93dca884). This is a reviewable integration revision; distinguish it from the default branch.
@@ -42,6 +42,16 @@ Representative named test cases:
 | tests/test_case_journey.py::CaseJourneyTests.test_combined_api_journey_pins_history_review_and_restart | Integration journey | Checks retained case evidence, review binding, and restart behavior. |
 | tests/test_sealed_recovery.py::SealedRecoveryTests.test_wrong_key_and_modified_truncated_or_appended_ciphertext_leave_no_target | Recovery/security | Rejects invalid encrypted backups before creating a restore target. |
 | tests/test_source_coverage.py::CoverageEvaluationTests.test_policy_controls_include_a_false_refusal_and_unsupported_allow | AI evaluation | Checks both false refusal and unsupported allowance in source-coverage controls. |
+
+### Additional default-branch browser and CI checks
+
+The [default-branch snapshot `4130d55`](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/tree/4130d55da9a47d0d9495d53089f0ca7b8b209974) is a **separate, diverged revision** from the integration snapshot above. Its `tests/` tree contains 58 Python test modules, four Node test files, and the standalone browser rehearsal below; do not combine these counts or results with the integration branch.
+
+| Test / check | Type and scope | Command |
+| --- | --- | --- |
+| [`tests/browser/verify_research_portal.py`](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/blob/4130d55da9a47d0d9495d53089f0ca7b8b209974/tests/browser/verify_research_portal.py) | Synthetic authenticated Chromium rehearsal checks anonymous gate-history denial, researcher access, synthetic gate proposal/review binding, and viewer restrictions. With `--case-workspace`, it additionally checks a stored case note and reviewed proposal attachment. No model inference or operational approval is established. | At the project root with the locked dependencies, Node and Playwright Chromium installed: `python tests/browser/verify_research_portal.py --output /tmp/ain-browser/current-revision.json`. Use a fresh output path. The pinned [CI workflow](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/blob/4130d55da9a47d0d9495d53089f0ca7b8b209974/.github/workflows/checks.yml) also runs `--repository .case-source --case-workspace --output /tmp/ain-browser/versioned-case.json` against candidate `90bf6824f99811816356eb803e72e233fb590ac5`, not the default-branch application code. |
+| Default-branch web suite | [`npm run test:web`](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/blob/4130d55da9a47d0d9495d53089f0ca7b8b209974/package.json) selects four Node files: `tests/test_dashboard.mjs`, `tests/test_startup.mjs`, `tests/test_scoped_review.mjs` and `tests/test_security_headers.mjs`. | From the project root: `npm run test:web`. This differs from the ten-file integration-branch selection above. |
+| Default-branch hosted checks | Source/Node validation, Python unittest on Ubuntu and Windows, authenticated browser rehearsal, and container smoke/restart. | [Historical Actions run 46583115859](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/actions/runs/46583115859), 1 December 2026, at `4130d55da9a47d0d9495d53089f0ca7b8b209974`: all five jobs completed successfully. The `aviation-research-browser-evidence` artifact was listed as available during this review; artifact retention can expire. This is not a result for the integration revision or a production-readiness claim. |
 
 ### Python test module index
 
