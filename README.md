@@ -25,7 +25,7 @@ The following 15 development repositories are the project scope for this testing
 1. [finagent-enterprise](projects/finagent-enterprise/README.md)
 2. nawa-document-intelligence · [Testing inventory](projects/nawa-document-intelligence/README.md) · [Verified test results](projects/nawa-document-intelligence/verified-tests.md)
 3. nexus-ai-control
-4. aviation-intelligence-nexus · [Evaluation report](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/blob/07157fec1fb2c27b8e7a6c98699a5ee80e743113/docs/reports/Delay_v2.json)
+4. aviation-intelligence-nexus · [Evaluation report](https://github.com/shah-hussain-bangash/aviation-intelligence-nexus/blob/07157fec1fb2c27b8e7a6c98699a5ee80e743113/docs/reports/Delay_v2.json) · [Testing inventory](projects/aviation-intelligence-nexus/README.md)
 5. DataNexus-AI-Enterprise · [Reporting integrity evidence](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/blob/360021d7ce2ddcfd4b49faad75b2bf09e066858c/README.md#power-bi-data-analysis-report)
 6. Healthcare-Operations-AI-Platform
 7. ENTERPRISE-AI-PRODUCTION-SYSTEMS
