@@ -234,6 +234,10 @@ To reproduce the drawer checks, open a fresh portal page in a mobile viewport an
 
 **Passed** on [deployment commit `5cccb88`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/5cccb8883b5be71dabb43036db52670fb66941de). At 390 × 844, the first Tab focused **Open menu** while the drawer was hidden. Enter opened it and focused **Close navigation menu**. Escape closed it and returned focus to **Open menu**, whose expanded state returned to false. Selecting **Energy Grid** also closed the drawer and opened Historical Analytics. At 1280px wide, the desktop sidebar remained visible.
 
+### Hosted mobile drawer focus wrap · 1 December 2026
+
+At 390 × 844, the prior deployment allowed focus to leave the open drawer at both ends. On [deployment commit `ff065e0`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/ff065e0f7d64d1fa96f2e261c9127a45d73482c2), **Shift+Tab** from **Close navigation menu** moved focus to the last drawer link, **Dubai Property UI**. **Tab** from that link returned to the close button. **Escape** closed the drawer and returned focus to **Open menu**. All three checks passed in the hosted browser retest.
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
