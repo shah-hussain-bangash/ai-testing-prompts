@@ -246,6 +246,10 @@ At 390 × 844, the prior deployment allowed focus to leave the open drawer at bo
 
 **Passed** on [revision `9e6c466`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/9e6c466bf44c7f06964a788c0ce849d5804ca702). A fresh hosted HTTP request to Weather & Climate Historical Analytics with Region set to **US** redirected to sign-in and preserved the full workspace URL. In an isolated local browser running the same build, **Launch live demo** returned to that view and restored **US**. A separate local browser check confirmed that an external return value opened the workspace overview instead.
 
+### Hosted Copy link control · 1 December 2026
+
+**Passed** on [deployment commit `477c43f`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/477c43f1a31f478a5cc32b3e86a5fd49dad296cf). On Weather & Climate Historical Analytics with Region set to **US**, selecting **Copy link** displayed the success message. The clipboard text exactly matched the current URL, including the domain, view, and region. At 390 × 844, the control fit inside the mobile header with no horizontal page overflow.
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
