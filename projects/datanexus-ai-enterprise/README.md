@@ -238,6 +238,10 @@ To reproduce the drawer checks, open a fresh portal page in a mobile viewport an
 
 At 390 × 844, the prior deployment allowed focus to leave the open drawer at both ends. On [deployment commit `ff065e0`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/ff065e0f7d64d1fa96f2e261c9127a45d73482c2), **Shift+Tab** from **Close navigation menu** moved focus to the last drawer link, **Dubai Property UI**. **Tab** from that link returned to the close button. **Escape** closed the drawer and returned focus to **Open menu**. All three checks passed in the hosted browser retest.
 
+### Hosted browser history and filter restoration · 1 December 2026
+
+**Passed** on [deployment commit `bd3eaa0`](https://github.com/shah-hussain-bangash/DataNexus-AI-Enterprise/commit/bd3eaa095e35aa8ea80723e7b37bba876a5b104e). Starting from Overview, the test opened Urban Mobility Historical Analytics, selected **US** in the Region filter, and opened **All Capabilities**. Back returned to Historical Analytics with **US** still selected, then to Overview. Forward restored Historical Analytics with **US**, then the capability catalog. Reloading the catalog URL also restored the catalog. Before the fix, Back left the portal after the same view transitions.
+
 ### Historical testing screenshots · 27 November 2026
 
 | Screenshot | Evidence shown |
