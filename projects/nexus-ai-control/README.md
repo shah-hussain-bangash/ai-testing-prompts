@@ -1,5 +1,88 @@
 # NEXUS AI Control — testing inventory and historical evidence
 
+<!-- NEXUS_RELEASE_20261204_START -->
+## Local release verification — 4 December 2026
+
+Approved [PR #114](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/114) was normally merged as [`1497dbc58aa9e571400b753679ba149e14e9ec54`](https://github.com/shah-hussain-bangash/nexus-ai-control/commit/1497dbc58aa9e571400b753679ba149e14e9ec54). Its tree `f8701279d04615cc0245e8a1dbb3bb3869cc1ac1` equals passing candidate `8007d24138461af7c2c94f7203f1eac914395683`. Final merged-source CI: **success** — [workflow](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900). Candidate source, merged source and earlier evidence remain separately identified.
+
+The earlier f7b9059 / PR #103 dependency work was already integrated through approved #111. Reviewed main 14e0506 then added only README/SECURITY documentation. PR #114 contains the previously local 18-area review tracker and a count-safe Chromium approval-link test. A final wording correction makes the upgrade item a per-workspace checkpoint. Only two dashboard files and the browser test change; backend authorization/schema implementation remains unchanged.
+
+### Fresh automated local verification
+
+| Selection / tested source | Passed | Skipped | Failures / errors | JUnit seconds |
+| --- | ---: | ---: | ---: | ---: |
+| core-results.xml / `34713df` | 314 | 2 | 0 / 0 | 178.585 |
+| boundaries-results.xml / `34713df` | 5 | 0 | 0 / 0 | 2.540 |
+| browser-final.xml / `8007d24` | 1 | 0 | 0 / 0 | 4.775 |
+| runtime-crypto-results.xml / `8007d24` | 137 | 1 | 0 / 0 | 49.585 |
+| Frontend contracts / `8007d24` | 206 | 0 | 0 / 0 | Not separately recorded |
+
+The core and supplemental results retain tested source 34713df. Its complete backend tree `623686f46b135f7896569e7d6dd81c7b430a12ac` equals final candidate 8007d24 and the merged source. Frontend, Chromium/screenshots, prepared-runtime identity tests and native recovery were rerun for 8007d24. Repeated/overlapping checks are not unique aggregate coverage.
+
+Environment: Windows/Python 3.14.8, Node 24.21.0/npm 11.19.0, Chrome 158.0.8127.37, Playwright 1.62.0, PyJWT 2.14.0. The verification environment inspected at finalization has cryptography 50.0.2; the fresh runtime resolved 51.0.1. Its actual identity/token/secret/session modules passed 137 tests / one symlink-privilege skip, using pytest borrowed from a separate environment without replacing runtime packages. Runtime install/build and `pip check` passed. No actual-user password was entered in these checks.
+
+### Existing test names, locations and commands
+
+Source links below use [the merged application revision](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/1497dbc58aa9e571400b753679ba149e14e9ec54).
+
+- `backend/tests/test_control_plane.py`, `test_session_context.py`, `test_runtime_context.py`, `test_core_environment_context.py`, `test_membership.py`, `test_environment_membership.py`: authentication/session/CSRF, roles and workspace/environment denial, independent approval, binding/expiry/revalidation, duplicate keys and uncertain-effect reconciliation.
+- `backend/tests/test_durable.py`, `test_durable_attention.py`, `test_function_plans.py`, `test_proposal_origin.py`, `test_plan_proposals.py`: governed durable actions, concurrent flow workers, cancellation, reviewed origin and stale-source constraints.
+- `backend/tests/test_operations.py`, `test_runtime_operations.py`, `test_runtime_signals.py`, `test_local_runtime.py`, `test_windows_local_shutdown.py`, `test_isolated_recovery_copy.py`, `test_recovery_drill.py`, `test_request_key_migration.py`, `test_maintenance_schema_guard.py`: runtime boundaries, native startup/shutdown, populated migration, read-only maintenance and recovery-copy guards.
+- `backend/tests/test_oidc_security.py`, `test_identity_bindings.py`, `test_secret_inputs.py` plus the session/member/control-plane files: focused prepared-runtime cryptography/identity selection. These protocol fixtures do not establish live institutional identity/MFA.
+- `backend/browser_tests/test_governed_purchase.py::test_independently_approved_purchase_reaches_verified_execution`: separate requester/reviewer Chromium contexts, self-approval rejection, independent approval, real synthetic worker and one verified effect. Optional screenshots and redacted fixture representation support evidence hygiene.
+- `frontend/tests/*.test.ts`: existing request/state/contract unit tests; compilation/build is checked separately.
+
+Representative repository commands, from `backend` and `frontend` respectively:
+
+```text
+python -m pytest -q tests/test_control_plane.py tests/test_session_context.py tests/test_runtime_context.py tests/test_core_environment_context.py tests/test_membership.py tests/test_environment_membership.py tests/test_operations.py tests/test_runtime_operations.py tests/test_runtime_signals.py tests/test_durable.py tests/test_durable_attention.py tests/test_function_plans.py tests/test_proposal_origin.py tests/test_plan_proposals.py tests/test_local_runtime.py tests/test_windows_local_shutdown.py tests/test_isolated_recovery_copy.py tests/test_recovery_drill.py tests/test_request_key_migration.py tests/test_maintenance_schema_guard.py --basetemp <fresh-owned-temp> --junitxml <new-report>
+python -m pytest browser_tests --basetemp <fresh-owned-browser-temp> --junitxml <new-report>
+npm.cmd test
+npm.cmd run build
+```
+
+Browser verification uses installed Chromium through `NEXUS_TEST_CHROMIUM`; optional `NEXUS_BROWSER_EVIDENCE_DIR` contains synthetic images only. Local-only helpers are `test_release_boundaries.py`, `verify_native_release_recovery.py`, `verify_schema11_upgrade.py` and `verify_prepared_runtime.py` in the dated acceptance workspace. Their SHA-256 revisions and actual scopes are in [the sanitized receipt](evidence/local-release-2026-12-04.json). They are not shipped application commands. The native helper reuses a preserved synthetic fixture and refuses a verification checkout containing private .env configuration. Existing portable recovery entry point: `python scripts/run_synthetic_recovery_drill.py --output-dir <fresh-owned-directory>`; it is covered by the recovery tests and is not added as another independent pass count here.
+
+### Browser, recovered application and migration evidence
+
+[Final tracker screenshot](evidence/2026-12-04-remaining-work.png) · [Verified-action screenshot](evidence/2026-12-04-verified-action.png). These are automated 8007d24 Chromium captures, visually inspected, with disposable identities/data. They are not manual actual-account acceptance or a broad accessibility/device audit.
+
+Native prepared-runtime recovery passed **26 checks in 11.779 seconds**: encrypted backup, authenticated integrity inspection, separate restore, real HTTP known-record/authorization checks, worker-failure supervision, compatible restart and newer-schema rejection. Six synthetic actions, two approval bindings and three synthetic committed effects remain intact. Valid backup-file inspection and a functioning restored app are independently recorded. The source fixture is the preserved synthetic f7b9059 dataset; current code/dependencies are exercised freshly, and fixture records remain unchanged.
+
+A new schema-11 fixture created by actual legacy source c89707b passed **14 backup/upgrade/matched-rollback checks**, retaining existing rows, password/session and known record through schema 12, then using a separate matched schema-11 restore. Those rollback probes are in-process API checks; native schema-12 recovery uses real HTTP. The actual user's database is not used. These are not production cutover or accepted RPO/RTO. Windows-account key protection was preflighted with a throwaway key, not an actual-record backup.
+
+### Exact-source CI, failures and skipped checks
+
+All **ten jobs passed on actual merged commit `1497dbc`**. Repeated matrix cases are not unique aggregate coverage.
+
+| Artifact / report | Passed | Skipped | Failures / errors | JUnit seconds |
+| --- | ---: | ---: | ---: | ---: |
+| [postgresql-tests / postgresql-ci-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900/artifacts/15817338780) | 2550 | 16 | 0 / 0 | 1634.772 |
+| [postgresql-tests / postgresql-recovery-ci-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900/artifacts/15817338780) | 24 | 0 | 0 / 0 | 4.677 |
+| [backend-tests-3.12 / test-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900/artifacts/15817197543) | 2569 | 21 | 0 / 0 | 690.412 |
+| [backend-tests-3.14 / test-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900/artifacts/15816442342) | 2569 | 21 | 0 / 0 | 701.658 |
+| [browser-tests / browser-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900/artifacts/15815563988) | 1 | 0 | 0 / 0 | 4.268 |
+| [windows-local-tests / windows-local-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900/artifacts/15815484281) | 7 | 1 | 0 / 0 | 13.591 |
+
+Frontend Node 22/24, OPA policy, Compose and image jobs passed. Exact job links and skip names/reasons are retained in the receipt.
+
+Preliminary 34713df passed all ten jobs in [its CI](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47274171003) before the final UI-only wording correction; that remains historical. Final candidate 8007d24 passed all ten jobs in [its own CI](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47278544841). GitHub test merge 1c4fd59 has the same tree as 8007d24. Actual merged-source results above are separately collected.
+
+Main 14e0506's [browser failure](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47258487636) was reproduced locally: exact Human approvals link-name lookup times out when its pending-count badge is visible (one failure, 36.11 s). The repair waits for the count, then matches the expected label with or without the numeric suffix. No permission bypass, test removal or forced approval was introduced. A second frontend-only wording correction triggered affected UI/recovery checks and exact-head CI; earlier green results were preserved rather than reattributed.
+
+Local core skips: POSIX launcher assertion on Windows and unavailable dangling-symlink privileges. Prepared-runtime focused suite skips one symlink-privilege case. Native Windows Ctrl+C cases passed. Hosted JUnit retains exact optional Keycloak, live OPA HTTP, Tesseract, Windows/POSIX and SQLite/PostgreSQL skip names/reasons. Skips are not passes. OPA policy tests do not replace live OPA HTTP acceptance. Existing TestClient/httpx deprecation and Vite chunk-size advisories remain. The unchanged path-filtered Docker recovery workflow was not selected for dashboard/browser-only changes; its December 1 results remain historical. Cancelled duplicate push workflows are not passes.
+
+Final-main [image evidence](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47282969900/artifacts/15817005256) inventories PyJWT 2.14.0, cryptography 51.0.1, and **0 Critical / 82 High** matches. OS applicability/vendor triage and explicit deployment disposition remain open. Scanning is report-only; this is not risk acceptance or a scan of the unchanged original portal.
+
+### Manual checks, deferred acceptance and original workspace
+
+No new manual actual-account credential login was performed. Automated UI evidence and model-assisted visual inspection are separately labelled. Real customer/model-provider and institutional identity/MFA acceptance, representative answer quality, sustained load, actual-record/off-host recovery/cutover, independent security/accessibility and production approval remain outside this release verification.
+
+The user explicitly chose **merge PR114 only; keep the existing workspace unchanged**. The original existing-account portal remains `http://127.0.0.1:8002`, source c89707b/schema 11, with its existing credentials. No actual-record backup, private configuration copy, credential reset or migration was performed. A separate source/runtime checkout is prepared; it has not adopted the actual account data. Actual workspace adoption is deliberately deferred, separately from source integration. Cloud deployment remains deferred.
+
+Earlier inventories, screenshots and results below retain their original revisions and scope. This follow-up contains testing information only; no application code, credentials, actual-user records or raw logs are copied.
+<!-- NEXUS_RELEASE_20261204_END -->
+
 ## Approved integration and exact-revision verification — 1 December 2026
 
 [PR #111](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/111) was merged after explicit user approval as [`91a0bc1797a7c8086b672c456c9e4336e6e93963`](https://github.com/shah-hussain-bangash/nexus-ai-control/commit/91a0bc1797a7c8086b672c456c9e4336e6e93963), schema 12. Its tree `9b0302df6200df3fa85a98982aa1f1f29b47d644` equals the tested candidate `0a6c4ca` and GitHub test merge `cb22b1d`. The original tested checkout and original Cursor modifications remain preserved. No application deployment or actual-record migration/restore occurred.
