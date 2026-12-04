@@ -1,5 +1,81 @@
 # NEXUS AI Control — testing inventory and historical evidence
 
+<!-- NEXUS_FOCUSED_20261204_START -->
+## Focused security/execution testing — 4 December 2026
+
+Original project: [NEXUS AI Control](https://github.com/shah-hussain-bangash/nexus-ai-control). This is **unmerged review work** in [draft PR115](https://github.com/shah-hussain-bangash/nexus-ai-control/pull/115), head `96374b81b5c35bdd57066e01c32e55b0393cfc86`, based on merged1497dbc. Local runtime/test source75eec0c has the identical final backend tree `e690808eb24467df4d62a506c2b96177a5fc1b15`; later changes are workflow evidence retention and documentation. [Exact-head hosted CI](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077) completed successfully for all ten current jobs after a Windows-only retry; the first two-second sign-in timeout after readiness is retained below. No merge is authorized. Earlier milestone results below retain their original revision/scope.
+
+### Automated tests and verification
+
+| Test / type | What it verifies | Location and reproducible command |
+| --- | --- | --- |
+| Six late-completion threaded regression cases | A synthetic effect commits, a second worker expires the first claim, then success/timeout/rejection arrives before/after reconciliation. Assert recovered state/proof, one effect/attempt, lease-expiry/ignored-result/reconciliation audit counts and no restart replay. All six corrected baseline cases failed before the fix. | `backend/tests/test_execution_completion_fence.py`; from isolated backend: `python -m pytest tests/test_execution_completion_fence.py -q` |
+| Five post-review authorization cases | Expiry, changed payload, stale policy, revoked grant and inactive requester prevent connector effects and record a blocked audit event without dispatch. | `backend/tests/test_execution_operational_evidence.py::test_post_review_change_blocks_effect_and_records_audit`; `python -m pytest tests/test_execution_operational_evidence.py -q` |
+| Failure/expired-claim signal integration | Real synthetic failures/timeout and controlled timestamps produce scoped queue/executing age, expired-claim and recent-failure metrics; another workspace sees no records; global metrics omit workspace/record labels. | `backend/tests/test_execution_operational_evidence.py::test_failed_stalled_and_uncertain_work_have_scoped_operational_signals` |
+| Three database-resource cases | Retained real SQLite connection references must be closed for normal, timeout-after-commit and pre-commit rejection. Baseline failed3/3; fixed connector releases owned resources. | `backend/tests/test_mock_connector_resources.py`; `python -m pytest tests/test_mock_connector_resources.py -q` |
+| Existing security/lifecycle/contract/recovery selection | Sessions, roles, environment/workspace isolation, independent review/hash/policy/expiry/dispatch binding, duplicate/competing/unknown/retry/cancellation behavior, populated migrations, native Windows shutdown and synthetic recovery. Reference/loopback HTTPS cases verify scoped credentials, request validation, authoritative results and reconciliation, not a customer system. | The26-file command below; test names and scopes remain available at the reviewed source. |
+| Constrained image acceptance |21 checks: non-root runtime, ready schema12/built UI, password/session login, rejected self-review, independent approval, one synthetic effect/audit, timeout, restart, auditor rejection and reconciliation without another effect. Uses in-process normal API inside the actual image, not deployed HTTP/TLS acceptance. | `scripts/verify_governed_image.py`; `python scripts/verify_governed_image.py --image <actual-image> --output <new-json>` |
+| Bounded workload and fault probes | Latency percentiles/throughput/queue age, CPU/RSS sampling, claim distribution, effect/audit counts, timeout/reconciliation and expired-claim no-replay behavior. Explicit cleanup must succeed before the pass receipt is written. | `scripts/measure_governed_workload.py`; `python scripts/measure_governed_workload.py --run --actions 32 --workers 4 --output <new-json>` |
+
+Final local selection: **363 passed,2 skipped,0 failures/errors**,365 collected, with exact skip names/reasons retained in the receipt. Windows/Python3.14.8, PyJWT2.14.0, cryptography50.0.2; image checks separately use Python3.12.16/OpenSSL3.5.10 and image dependencies. Do not add overlapping/matrix cases into a unique coverage total. New cases strengthen effect/audit assertions rather than equating HTTP status with correctness.
+
+From `backend`, using the existing development dependencies and a fresh owned temporary directory:
+
+```powershell
+python -m pytest -q -p no:cacheprovider tests/test_control_plane.py tests/test_session_context.py tests/test_runtime_context.py tests/test_core_environment_context.py tests/test_membership.py tests/test_environment_membership.py tests/test_operations.py tests/test_runtime_operations.py tests/test_runtime_signals.py tests/test_durable.py tests/test_durable_attention.py tests/test_function_plans.py tests/test_proposal_origin.py tests/test_plan_proposals.py tests/test_local_runtime.py tests/test_windows_local_shutdown.py tests/test_isolated_recovery_copy.py tests/test_recovery_drill.py tests/test_request_key_migration.py tests/test_maintenance_schema_guard.py tests/test_business_connector.py tests/test_business_reference.py tests/test_business_sandbox.py tests/test_execution_completion_fence.py tests/test_execution_operational_evidence.py tests/test_mock_connector_resources.py --basetemp <fresh-owned-temp> --junitxml <new-report>
+```
+
+No PostgreSQL test URL was selected for the local SQLite run. Native Windows Ctrl+C assertions passed locally; POSIX-only and unavailable symlink-privilege cases remain explicit skips. Hosted matrices separately cover Python3.12/3.14, Node22/24, PostgreSQL and Windows; current hosted outcomes remain separate from local results.
+
+### Bounded performance and image results
+
+| Synthetic actions / consumers | Throughput actions/s | E2E p50/p95/p99 ms | Queue-wait p99 ms | Peak sampled process RSS bytes | Errors in measured successful phase |
+| --- | ---: | --- | ---: | ---: | ---: |
+|32 /1|25.485|686.566 /747.213 /753.671|743.774|107454464|0|
+|32 /4|24.668|715.147 /793.212 /795.032|783.710|109314048|0|
+|64 /4|29.610|1134.028 /1230.214 /1247.834|1236.230|109752320|0|
+
+Single runs on one Windows PC; in-process API/disposable SQLite, below-approval-threshold purchases, deliberately queued backlog/150ms hold. Setup/authentication and separately asserted fault probes are excluded from throughput timing. Process CPU, sampling limits, queue ages, skewed claim distribution and all percentiles are in the receipt. Four consumers did not improve the32-action run. These are not network latency, sustained capacity, accepted SLOs or general exactly-once evidence.
+
+Original digest-bound inventory rescan:82 High,0 Critical. Actual cached-base local rebuild:116 High,3 Critical. Patched actual image:89 High,0 Critical using the same Grype0.122.1/database built4December06:21:49UTC and Syft1.57.2. The local build comparison is not a reduction from historical82; images differ. High matches remain88 Debian package/advisory matches plus one binary-detected gzip match; no High/Critical Python application-package match was reported. No custom finding suppression was used. Exact image/config/manifest identities, scanner/database checksums, all per-match vendor/fix/applicability decisions and failed attempts are linked below.
+
+### Source inspection/manual review and planned work
+
+Source inspection/vendor advisory review is distinct from runtime verification. The image inventory and Debian pages were reviewed for applicability/fix discrepancies; this is not independent exploitability assessment or organizational risk acceptance. No new manual actual-account/customer sign-in or new testing screenshots are claimed. Existing screenshots remain labelled with their historical source/scope.
+
+Planned/unverified: sustained/network/multi-host load, independent assessment/accessibility, actual-account recovery/cutover, real customer/provider/IdP acceptance, operational heartbeat/alert delivery and NAWA interoperability. The proposed reviewed-evidence schema has not been accepted by both project maintainers or connected to a consumer; no NAWA integration test passed.
+
+Failed attempts remain explicit: initial201/202 test expectation corrected before the true six-case reproduction; connection-resource cleanup failure invalidated the initial workload receipt; Windows host paging errors required sequential retries; initial image probe corrected a fixture reviewer address; an oversized global vendor feed was replaced with bounded per-advisory reads. Raw logs, private fixtures, credentials and hostnames are excluded from publication.
+
+[Sanitized local test/image/workload receipt](evidence/focused-2026-12-04.json) · [Reviewed source evidence](https://github.com/shah-hussain-bangash/nexus-ai-control/tree/96374b81b5c35bdd57066e01c32e55b0393cfc86/docs/evidence/focused-2026-12-04) · [Hosted CI](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077). The existing-account sourcec89707b/schema11, private settings/data/credentials and cloud-deferred scope were not upgraded by this review work.
+
+
+Native worker-failure verification on exact review head96374b8: the local external verifier `verify_owned_worker_failure.py` (SHA-256 249bdedcd84cdbcbc96f04c141c79d2e15a042b802fca4d19d30ce70324ac76f) recorded22 successful observations across two owned-worker exit/restart cycles. The API exited through its supervisor in0.605s and0.952s, retaining one known record/effect and one dispatch/result audit sequence. Only the captured owned worker subtree was terminated; disposable cleanup completed. This is separate from the hosted Windows timeout and is not distributed heartbeat/alert acceptance. The verifier is local tooling, not a tracked project command. Its first teardown attempt failed to release the fixture engine; proper teardown/disposal was corrected before this successful receipt.
+
+Image disposition follow-up: native Debian version comparisons in the exact patched local image confirmed27 OpenSSL package/advisory matches at or above the vendor fixed version. Raw scanner High matches remain visible; vendor patch evidence is not an exploitability test or organizational waiver. Hosted image3c34ae2 reports0 Critical/82 High with123 inventoried packages; local patched image2c4b564 reports0 Critical/89 High with131. All82 hosted High matches are already represented in the per-match triage. Different inventory/image identities are retained; exact catalog/build-difference cause remains unverified. The hosted PR test merge b31d80e has the same tree30e5060dd1aa6534ce978f5e6ece604ecd3a6cdc as review head96374b8.
+
+
+
+Actual claim-expiry measurement on review head96374b8: one unedited real-clock lease lasted59.995s; a second worker recovered it in4.761ms at the measured poll. One effect/attempt survived authoritative reconciliation and an ignored late success; dispatch, lease-expiry, reconciliation and ignored-result audits each occurred once. Cleanup passed. This controlled60-second synthetic wait is separate from the throughput timings and establishes neither HTTP timeout acceptance nor an SLO. Local verifier `measure_real_claim_expiry.py` SHA-256 951a64f3f7b8ac04e7ef8b8f61655972cd8a4f3f7684756b8b9d7bc006545f34.
+
+
+### Final exact-head hosted CI
+
+All **ten current jobs passed**, after one Windows-only retry on unchanged source. The first Windows job recorded6 passes/1 failure/1 skip: a two-second sign-in read timeout after readiness. The retry recorded7 passes/1 skip. Root cause is not established; both attempts and the intermittent timing limitation remain visible. No blanket retry or application fix is claimed.
+
+| Artifact/report | Passed | Skipped | Failures/errors | JUnit seconds |
+| --- | ---: | ---: | ---: | ---: |
+| [windows-local-tests / windows-local-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077/artifacts/15825555402) | 7 | 1 | 0 / 0 | 12.938 |
+| [postgresql-tests / postgresql-ci-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077/artifacts/15824249944) | 2565 | 16 | 0 / 0 | 1590.369 |
+| [postgresql-tests / postgresql-recovery-ci-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077/artifacts/15824249944) | 24 | 0 | 0 / 0 | 4.542 |
+| [backend-tests-3.14 / test-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077/artifacts/15824067786) | 2584 | 21 | 0 / 0 | 1011.987 |
+| [backend-tests-3.12 / test-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077/artifacts/15823402646) | 2584 | 21 | 0 / 0 | 779.942 |
+| [browser-tests / browser-results.xml](https://github.com/shah-hussain-bangash/nexus-ai-control/actions/runs/47297647077/artifacts/15822678106) | 1 | 0 | 0 / 0 | 6.153 |
+
+Linux Python3.12.16/3.14.10, Windows Python3.12.10; Node22.23.5/npm10.9.9 and Node24.22.3/npm11.19.1 each passed206 frontend tests and built. Browser, policy, Compose and image checks passed. Current reports retain every skip reason; matrix counts overlap and must not be added as unique coverage. The PR test merge b31d80e7 has the exact same tree as head96374b8. No application merge or existing-account upgrade occurred.
+
+<!-- NEXUS_FOCUSED_20261204_END -->
+
 <!-- NEXUS_RELEASE_20261204_START -->
 ## Local release verification — 4 December 2026
 
