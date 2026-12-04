@@ -1,6 +1,6 @@
 # AI Testing Prompts
 
-A portfolio of AI testing prompts, evaluation plans, and recorded test evidence across development projects.
+This repository preserves historical test plans and verification records. Continue prompt design and evaluation work in [Prompt Engineering](https://github.com/shah-hussain-bangash/Prompt-Engineering). Existing CI receipts and evidence links below remain available.
 
 ## Verified test evidence
 
